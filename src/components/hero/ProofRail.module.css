@@ -1,0 +1,36 @@
+.rail {
+  border-block: var(--border-thin);
+  background: var(--bg-1);
+  padding-block: var(--space-5);
+}
+
+.inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-6);
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-100);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.item {
+  font-family: var(--font-mono);
+  font-size: var(--fs-200);
+  color: var(--text-0);
+  padding: var(--space-1) var(--space-3);
+  background: var(--bg-2);
+  border: var(--border-thin);
+  border-radius: var(--radius-pill);
+}

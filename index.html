@@ -1,413 +1,60 @@
-<!DOCTYPE html>
-<html lang="en" data-theme="light">
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090B0C" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bruno Silva | Portfolio</title>
-    <link rel="stylesheet" href="bootstrap.css">
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    <link rel="stylesheet" type='text/css' href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css"/>
-    <link rel="stylesheet" href="style.css">
-</head>
+    <title>Bruno Silva | Full Stack Developer</title>
+    <meta
+      name="description"
+      content="Bruno Silva, a full stack developer based in Porto working with Java, Spring Boot, Angular, Docker and Kubernetes. The projects I'm proud of and the things I've learned along the way."
+    />
+    <link rel="canonical" href="https://brunofilipefs96.github.io/" />
 
-<body>
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://brunofilipefs96.github.io/" />
+    <meta property="og:title" content="Bruno Silva | Full Stack Developer" />
+    <meta
+      property="og:description"
+      content="The projects I'm proud of, the systems I've built, and what I'm learning along the way."
+    />
+    <meta property="og:image" content="https://brunofilipefs96.github.io/Assets/Images/profile-pic.jpg" />
 
-<video autoplay muted loop playsinline id="bg-video">
-    <source src="Assets/Videos/background.mp4" type="video/mp4">
-    Your Browser does not support HTML5 video.
-</video>
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Bruno Silva | Full Stack Developer" />
+    <meta
+      name="twitter:description"
+      content="A full stack developer based in Porto. Projects, systems and what I'm learning."
+    />
+    <meta name="twitter:image" content="https://brunofilipefs96.github.io/Assets/Images/profile-pic.jpg" />
 
-<div class="container" id="navbar">
-    <div class="row">
-        <div class="col-sm-12 nav-bg">
-            <a class="nav-logo" href="#intro">/Bruno</a>
-            <a class="nav-menu" href="#aboutme">About me/</a>
-            <a class="nav-menu" href="#projects">Projects/</a>
-            <a class="nav-menu" href="#contact">Contact/</a>
-            <a class="nav-menu" href="" data-theme-toggle aria-label="Change to light theme">
-            </a>
-        </div>
-    </div>
-</div>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
 
-<section class="container">
-    <div class="row text-center margin-bottom-300px" id="intro">
-        <div class="col-sm-12 mt-5">
-            <img src="/Assets/Images/profile-pic.jpg" alt="profile-img" class="profile-img">
-            <h1 class="intro-title text-light">Hello, I'm Bruno Silva</h1>
-            <p class="intro-subtitle text-light">
-                &lt; Full Stack Developer /&gt;
-            </p>
-
-            <p class="intro-summary text-light">
-                Java / Spring Boot • Angular • REST APIs • Integrations • CI/CD • Docker
-            </p>
-        </div>
-    </div>
-</section>
-
-<section class="margin-bottom-300px scroll-padding" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="0">
-    <div id="aboutme" class="top-wave">
-        <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
-            <path
-                    d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z"
-                    opacity=".25" class="shape-fill"></path>
-            <path
-                    d="M0,0V15.81C13,36.92,27.64,56.86,47.69,72.05,99.41,111.27,165,111,224.58,91.58c31.15-10.15,60.09-26.07,89.67-39.8,40.92-19,84.73-46,130.83-49.67,36.26-2.85,70.9,9.42,98.6,31.56,31.77,25.39,62.32,62,103.63,73,40.44,10.79,81.35-6.69,119.13-24.28s75.16-39,116.92-43.05c59.73-5.85,113.28,22.88,168.9,38.84,30.2,8.66,59,6.17,87.09-7.5,22.43-10.89,48-26.93,60.65-49.24V0Z"
-                    opacity=".5" class="shape-fill"></path>
-            <path
-                    d="M0,0V5.63C149.93,59,314.09,71.32,475.83,42.57c43-7.64,84.23-20.12,127.61-26.46,59-8.63,112.48,12.24,165.56,35.4C827.93,77.22,886,95.24,951.2,90c86.53-7,172.46-45.71,248.8-84.81V0Z"
-                    class="shape-fill"></path>
-        </svg>
-    </div>
-    <div class="bottom-wave">
-        <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"
-             preserveAspectRatio="none">
-            <path
-                    d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z"
-                    opacity=".25" class="shape-fill"></path>
-            <path
-                    d="M0,0V15.81C13,36.92,27.64,56.86,47.69,72.05,99.41,111.27,165,111,224.58,91.58c31.15-10.15,60.09-26.07,89.67-39.8,40.92-19,84.73-46,130.83-49.67,36.26-2.85,70.9,9.42,98.6,31.56,31.77,25.39,62.32,62,103.63,73,40.44,10.79,81.35-6.69,119.13-24.28s75.16-39,116.92-43.05c59.73-5.85,113.28,22.88,168.9,38.84,30.2,8.66,59,6.17,87.09-7.5,22.43-10.89,48-26.93,60.65-49.24V0Z"
-                    opacity=".5" class="shape-fill"></path>
-            <path
-                    d="M0,0V5.63C149.93,59,314.09,71.32,475.83,42.57c43-7.64,84.23-20.12,127.61-26.46,59-8.63,112.48,12.24,165.56,35.4C827.93,77.22,886,95.24,951.2,90c86.53-7,172.46-45.71,248.8-84.81V0Z"
-                    class="shape-fill"></path>
-        </svg>
-    </div>
-
-    <div class="row mt-5 section-about text-center text-primary">
-        <h1 class="section-title mb-4" data-aos="fade-down" data-aos-duration="500" data-aos-delay="0">About me</h1>
-        <div class="col-lg-3"></div>
-
-        <div class="col-lg-6 mb-5" data-aos="fade-up" data-aos-duration="500" data-aos-delay="0">
-            <p>
-                Full Stack Developer with a strong backend focus (Java / Spring Boot), experienced in building web
-                applications,
-                integrations, CI/CD pipelines, and database management. Fast learner, self-driven, and an effective
-                communicator.
-            </p>
-
-            <p>
-                I currently work as a Full Stack Developer at Logicalis Portugal, delivering high-quality user
-                interfaces and improving
-                user experience through modern technologies and best practices.
-            </p>
-        </div>
-        <div class="col-lg-3"></div>
-
-
-        <div class="container skills-section">
-
-            <div class="row m-5">
-                <div class="col-12" data-aos="fade-up" data-aos-duration="500" data-aos-delay="0">
-                    <h2 class="skills-main-title">Technical Skills</h2>
-                    <hr class="section-divider">
-                </div>
-            </div>
-
-            <div class="row g-4 my-5">
-                <div class="col-12 col-md-6 col-xl-3" data-aos="fade-up" data-aos-duration="500" data-aos-delay="0">
-                    <div class="skills-card h-100">
-                        <h3 class="skills-subtitle">Languages</h3>
-                        <hr class="section-divider divider-sm">
-                        <ul class="skills-list">
-                            <li><i class="devicon-java-plain skill-icon"></i> Java</li>
-                            <li><i class="devicon-php-plain skill-icon"></i> PHP</li>
-                            <li><i class="devicon-csharp-plain skill-icon"></i> C#</li>
-                            <li><i class="devicon-javascript-plain skill-icon"></i> JavaScript</li>
-                            <li><i class="devicon-typescript-plain skill-icon"></i> TypeScript</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="col-12 col-md-6 col-xl-3" data-aos="fade-up" data-aos-duration="500"
-                     data-aos-delay="100">
-                    <div class="skills-card h-100">
-                        <h3 class="skills-subtitle">Frameworks</h3>
-                        <hr class="section-divider divider-sm">
-                        <ul class="skills-list">
-                            <li><i class="devicon-spring-plain-wordmark skill-icon"></i> Spring</li>
-                            <li><i class="devicon-laravel-plain skill-icon"></i> Laravel</li>
-                            <li><i class="devicon-dotnetcore-plain skill-icon"></i> .NET</li>
-                            <li><i class="devicon-angular-plain skill-icon"></i> Angular</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="col-12 col-md-6 col-xl-3" data-aos="fade-up" data-aos-duration="500"
-                     data-aos-delay="200">
-                    <div class="skills-card h-100">
-                        <h3 class="skills-subtitle">Databases</h3>
-                        <hr class="section-divider divider-sm">
-                        <ul class="skills-list">
-                            <li><i class="devicon-postgresql-plain skill-icon"></i> PostgreSQL</li>
-                            <li><i class="devicon-microsoftsqlserver-plain-wordmark skill-icon"></i> SQL Server</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="col-12 col-md-6 col-xl-3" data-aos="fade-up" data-aos-duration="500"
-                     data-aos-delay="300">
-                    <div class="skills-card h-100">
-                        <h3 class="skills-subtitle">Cloud & DevOps</h3>
-                        <hr class="section-divider divider-sm">
-                        <ul class="skills-list">
-                            <li><i class="devicon-amazonwebservices-plain-wordmark skill-icon"></i> AWS</li>
-                            <li><i class="devicon-docker-plain-wordmark skill-icon"></i> Docker</li>
-                            <li><i class="devicon-jenkins-plain skill-icon"></i> Jenkins</li>
-                            <li><i class="devicon-nginx-original skill-icon"></i> Nginx</li>
-                            <li><i class="devicon-linux-plain skill-icon"></i> Linux</li>
-                            <li><i class="devicon-azure-plain-wordmark skill-icon"></i> Azure <span class="skill-pill">Learning</span>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <div class="row my-5">
-                <div class="col-12" data-aos="fade-up" data-aos-duration="500" data-aos-delay="0">
-                    <h2 class="skills-main-title">Additional Skills</h2>
-                    <hr class="section-divider">
-                </div>
-            </div>
-
-            <div class="row g-4 my-5 align-items-stretch">
-                <div class="col-12 col-lg-6" data-aos="fade-up" data-aos-duration="500" data-aos-delay="0">
-                    <div class="skills-card h-100">
-                        <h3 class="skills-subtitle text-center">Soft Skills</h3>
-                        <hr class="section-divider divider-sm">
-                        <ul class="skills-list center-list">
-                            <li><span class="mini-icon">🗣️</span> Communication</li>
-                            <li><span class="mini-icon">🤝</span> Teamwork</li>
-                            <li><span class="mini-icon">🧠</span> Problem Solving</li>
-                            <li><span class="mini-icon">✅</span> Ownership</li>
-                            <li><span class="mini-icon">⏱️</span> Time Management</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="col-12 col-lg-6" data-aos="fade-up" data-aos-duration="500"
-                     data-aos-delay="100">
-                    <div class="skills-card h-100">
-                        <h3 class="skills-subtitle text-center">Hobbies</h3>
-                        <hr class="section-divider divider-sm">
-                        <ul class="skills-list center-list">
-                            <li><span class="mini-icon">🎸</span> Playing Guitar</li>
-                            <li><span class="mini-icon">🎨</span> Painting</li>
-                            <li><span class="mini-icon">✈️</span> Travel</li>
-                            <li><span class="mini-icon">🎮</span> Gaming</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-
-
-    </div>
-
-</section>
-
-<section id="projects" class="container margin-bottom-150px position-relative">
-    <h1 class="text-center section-title">Projects</h1>
-
-    <!-- Gym Project -->
-    <div class="row mt-5 margin-bottom-100px" data-aos="fade-right">
-        <div class="col-lg-6 mb-3">
-            <img src="/Assets/Images/project9.jpg" alt="Top Performance & Rehab Project" class="project-img">
-        </div>
-        <div class="col-lg-6">
-            <h2>Top Performance Gym</h2>
-            <p class="project-date">2024 - Currently</p>
-            <p>Comprehensive management platform for a gym, featuring an integrated system for clients, administrators,
-                personal trainers, and external staff, along with an online store component.</p>
-            <p>This project allowed me to execute the full development cycle of a robust web application, specifically
-                tailored to meet the diverse needs of multiple user groups.</p>
-            <p>Technologies used: PHP, Laravel, PostgreSQL, Javascript</p>
-            <p>Roles: Project Manager & Full Stack Developer</p>
-            <a href="https://topperformancerehab.pt/" target="_blank">
-                <button type="button" class="btn-viewcode">Visit Website</button>
-            </a>
-        </div>
-    </div>
-
-    <!-- Guess The Pokémon -->
-    <div class="row mt-5 margin-bottom-100px" data-aos="fade-right">
-        <div class="col-lg-6 mb-3">
-            <img src="/Assets/Images/project7.png" alt="Guess The Pokémon Project" class="project-img">
-        </div>
-        <div class="col-lg-6">
-            <h2>Guess The Pokémon</h2>
-            <p class="project-date">2024</p>
-            <p>Interactive web game that challenges the player to identify Pokémon by filling in the name correctly.</p>
-            <p>Technologies used: HTML, CSS, JavaScript</p>
-            <p>Roles: Full Stack Developer</p>
-            <a href="https://github.com/brunofilipefs96/Guess-The-Pokemon" target="_blank">
-                <button type="button" class="btn-viewcode">View Code</button>
-            </a>
-            <a href="https://brunofilipefs96.github.io/Guess-The-Pokemon" target="_blank">
-                <button type="button" class="btn-viewcode">Play</button>
-            </a>
-        </div>
-    </div>
-
-    <!-- MelresCar -->
-    <div class="row mt-5 margin-bottom-100px" data-aos="fade-right">
-        <div class="col-lg-6 mb-3">
-            <img src="/Assets/Images/project5.png" alt="MelresCar Project" class="project-img">
-        </div>
-        <div class="col-lg-6">
-            <h2>MelresCar</h2>
-            <p class="project-date">2024</p>
-            <p>Application developed to manage vehicle rental for car, truck, van, and motorcycle companies.</p>
-            <p>Technologies used: C# and Windows Forms</p>
-            <p>Roles: Project Manager & Back-End Developer</p>
-            <a href="https://github.com/brunofilipefs96/MelresCar" target="_blank">
-                <button type="button" class="btn-viewcode">View Code</button>
-            </a>
-        </div>
-    </div>
-
-    <!-- AeroMills -->
-    <div class="row mt-5 margin-bottom-100px" data-aos="fade-right">
-        <div class="col-lg-6 mb-3">
-            <img src="/Assets/Images/project4.png" alt="AeroMills Project" class="project-img">
-        </div>
-        <div class="col-lg-6">
-            <h2>AeroMills</h2>
-            <p class="project-date">2024</p>
-            <p>Application developed for aircraft rental management, with functions for managing bookings, customer
-                information, and rental history.</p>
-            <p>Technologies used: C++</p>
-            <p>Roles: Project Manager & Back-End Developer</p>
-            <a href="https://github.com/brunofilipefs96/Aeromills" target="_blank">
-                <button type="button" class="btn-viewcode">View Code</button>
-            </a>
-        </div>
-    </div>
-
-    <!-- Orange Reef Adventure -->
-    <div class="row mt-5 margin-bottom-100px" data-aos="fade-right">
-        <div class="col-lg-6 mb-3">
-            <img src="/Assets/Images/project2.png" alt="Orange Reef Adventure Project" class="project-img">
-        </div>
-        <div class="col-lg-6">
-            <h2>Orange Reef Adventure</h2>
-            <p class="project-date">2023</p>
-            <p>2D mobile arcade game where players control an orange creature in the ocean, aiming to survive as long as
-                possible.</p>
-            <p>Technologies used: Godot and GDScript</p>
-            <p>Roles: Project Manager & Full Stack Developer</p>
-        </div>
-    </div>
-
-    <!-- Super Space Trip -->
-    <div class="row mt-5 margin-bottom-100px" data-aos="fade-right">
-        <div class="col-lg-6 mb-3">
-            <img src="/Assets/Images/project1.png" alt="Super Space Trip Project" class="project-img">
-        </div>
-        <div class="col-lg-6">
-            <h2>Super Space Trip</h2>
-            <p class="project-date">2021 - 2023</p>
-            <p>2D mobile platform game where a robot must survive and collect resources to repair and escape from the
-                planet.</p>
-            <p>Technologies used: Unity and C#</p>
-            <p>Roles: Project Manager & Full Stack Developer</p>
-            <a href="https://github.com/brunofilipefs96/Super-Space-Trip" target="_blank">
-                <button type="button" class="btn-viewcode">View Code</button>
-            </a>
-        </div>
-    </div>
-</section>
-
-
-<section id="contact" class="container margin-bottom-300px">
-    <div class="row text-center">
-        <div class="col-lg-12 mt-5">
-            <h1 class="section-title">Get in touch</h1>
-        </div>
-        <div class="col-lg-12">
-            <div class="contact-card">
-                <div class="row">
-                    <div class="col-lg-6" data-aos="fade-right">
-                        <h2 class="mb-5">Socials</h2>
-                        <ul class="contact-list">
-                            <li class="mb-4">
-                                <a href="https://github.com/brunofilipefs96" class="contact-link" target="_blank">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="icons" viewBox="0 0 24 24">
-                                        <path
-                                                d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-                                    </svg>
-                                </a>
-                            </li>
-                            <li class="mb-4">
-                                <a href="https://linkedin.com/in/brunofilipefs96/" class="contact-link" target="_blank">
-
-                                    <svg viewBox="0 0 128 128">
-                                        <path d="M116 3H12a8.91 8.91 0 00-9 8.8v104.42a8.91 8.91 0 009 8.78h104a8.93 8.93 0 009-8.81V11.77A8.93 8.93 0 00116 3zM39.17 107H21.06V48.73h18.11zm-9-66.21a10.5 10.5 0 1110.49-10.5 10.5 10.5 0 01-10.54 10.48zM107 107H88.89V78.65c0-6.75-.12-15.44-9.41-15.44s-10.87 7.36-10.87 15V107H50.53V48.73h17.36v8h.24c2.42-4.58 8.32-9.41 17.13-9.41C103.6 47.28 107 59.35 107 75z"></path>
-                                    </svg>
-
-                                </a>
-                            </li>
-                        </ul>
-                    </div>
-                    <div class="col-lg-6" data-aos="fade-left">
-                        <h2 class="mb-5">Message Me</h2>
-                        <a href="mailto:brunofilipefs96@gmail.com" class="contact-link">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="icons" viewBox="0 0 24 24" width="60"
-                                 height="60" fill="currentColor">
-                                <path d="M12 12.713L1.41 6.29C1.791 6.105 2.213 6 2.666 6h18.668c.453 0 .875.105 1.256.29L12 12.713zm0 2.574L3.087 8.69 2 9.334v9.002C2 19.44 2.561 20 3.25 20h17.5c.689 0 1.25-.561 1.25-1.25V9.334l-1.087-.645L12 15.287z"/>
-                            </svg>
-                        </a>
-                    </div>
-
-
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-
-<a href="#navbar" id="back-to-top">
-    <i class="devicon-akka-plain"></i>
-</a>
-
-<footer class="position-relative">
-    <div class="footer-wave">
-        <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"
-             preserveAspectRatio="none">
-            <path
-                    d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z"
-                    opacity=".25" class="shape-fill"></path>
-            <path
-                    d="M0,0V15.81C13,36.92,27.64,56.86,47.69,72.05,99.41,111.27,165,111,224.58,91.58c31.15-10.15,60.09-26.07,89.67-39.8,40.92-19,84.73-46,130.83-49.67,36.26-2.85,70.9,9.42,98.6,31.56,31.77,25.39,62.32,62,103.63,73,40.44,10.79,81.35-6.69,119.13-24.28s75.16-39,116.92-43.05c59.73-5.85,113.28,22.88,168.9,38.84,30.2,8.66,59,6.17,87.09-7.5,22.43-10.89,48-26.93,60.65-49.24V0Z"
-                    opacity=".5" class="shape-fill"></path>
-            <path
-                    d="M0,0V5.63C149.93,59,314.09,71.32,475.83,42.57c43-7.64,84.23-20.12,127.61-26.46,59-8.63,112.48,12.24,165.56,35.4C827.93,77.22,886,95.24,951.2,90c86.53-7,172.46-45.71,248.8-84.81V0Z"
-                    class="shape-fill"></path>
-        </svg>
-    </div>
-    <p class="footer-text text-center">Copyright © 2023 Bruno Silva. All rights Reserved </p>
-</footer>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
-        crossorigin="anonymous"></script>
-<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-<script src="darklight.js"></script>
-<script>
-    AOS.init();
-    window.onscroll = function () {
-        var backToTopButton = document.getElementById("back-to-top");
-        if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
-            backToTopButton.style.display = "block";
-        } else {
-            backToTopButton.style.display = "none";
-        }
-    };
-</script>
-</body>
-
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Bruno Silva",
+        "jobTitle": "Full Stack Developer",
+        "url": "https://brunofilipefs96.github.io/",
+        "worksFor": { "@type": "Organization", "name": "Logicalis Portugal" },
+        "knowsAbout": ["Java", "Spring Boot", "Angular", "Azure", "Docker", "Kubernetes", "PostgreSQL", "CI/CD", "Laravel"],
+        "sameAs": [
+          "https://github.com/brunofilipefs96",
+          "https://linkedin.com/in/brunofilipefs96/"
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>

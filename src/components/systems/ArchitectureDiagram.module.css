@@ -1,0 +1,93 @@
+.diagram {
+  margin: 0;
+  padding: var(--space-5);
+  background: var(--bg-0);
+  border: var(--border-thin);
+  border-radius: var(--radius-md);
+}
+
+.caption {
+  font-size: var(--fs-200);
+  color: var(--text-1);
+  margin-bottom: var(--space-5);
+  max-width: 60ch;
+}
+
+.layers {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  list-style: none;
+  padding-left: 0;
+}
+
+.layer {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--bg-1);
+  border: var(--border-thin);
+  border-radius: var(--radius-sm);
+}
+
+.layerLabel {
+  font-family: var(--font-mono);
+  font-size: var(--fs-100);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--text-1);
+}
+
+.nodes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.node {
+  font-family: var(--font-mono);
+  font-size: var(--fs-200);
+  color: var(--text-0);
+  padding: var(--space-2) var(--space-3);
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-left-width: 3px;
+  border-radius: var(--radius-sm);
+}
+
+.node[data-kind='role'] {
+  border-left-color: var(--info);
+}
+.node[data-kind='app'] {
+  border-left-color: var(--accent);
+}
+.node[data-kind='service'] {
+  border-left-color: var(--warning);
+}
+.node[data-kind='data'] {
+  border-left-color: var(--text-1);
+}
+
+.connector {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--space-2) * -1);
+  width: 1px;
+  height: var(--space-2);
+  background: var(--line);
+  transform: translateX(-50%);
+}
+
+.connector::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -2px;
+  width: 5px;
+  height: 5px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  transform: translateX(-50%) rotate(45deg);
+}
