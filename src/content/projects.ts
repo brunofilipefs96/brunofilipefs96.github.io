@@ -11,7 +11,7 @@ export const projects: Project[] = [
     status: 'Live',
     summary:
       'A gym management platform with class scheduling and bookings, an online store, and separate areas for clients, administrators, personal trainers and staff.',
-    roles: ['Project Manager', 'Full Stack Developer'],
+    roles: ['Full Stack Developer', 'Product Owner', 'Project coordination'],
     stack: ['PHP', 'Laravel', 'PostgreSQL', 'JavaScript'],
     image: '/Assets/Images/project9.jpg',
     imageAlt: 'Top Performance & Rehab gym management platform',
@@ -25,12 +25,12 @@ export const projects: Project[] = [
     ],
     detail: {
       overview:
-        'This is the project I have put the most into. It is a gym management platform built around memberships, class scheduling and bookings, with an online store and separate areas for clients, administrators, personal trainers and staff. I took it through the whole build, from working out what each role needed to shipping it.',
+        'This is the project I have put the most into. It is a gym management platform built around memberships, class scheduling and bookings, with an online store and separate areas for clients, administrators, personal trainers and staff. We built it as a small team. My part spanned the full stack, but also the product decisions, coordinating the work, and planning the architecture, database and role-based access the rest of it sits on.',
       whatIBuilt: [
         'Class scheduling and bookings, memberships, and an online store in one platform.',
         'Separate areas and role-based access for clients, administrators, personal trainers and staff.',
         'Automated jobs like membership expiry and user notifications.',
-        'The full application, from planning and architecture through to implementation and delivery.',
+        'The architecture, database design and permissions model the platform is built on.',
       ],
       architecture: {
         description:
@@ -62,131 +62,46 @@ export const projects: Project[] = [
         ],
       },
       challenges: [
-        'Designing one system that works for four very different kinds of users without confusing any of them.',
-        'Modelling members, classes, bookings and store data together in a single relational schema.',
-        'Coordinating the development work while acting as Product Owner and Scrum Master: managing requirements, planning the work, and making the technical decisions.',
+        'Coordinating the work across a small team while also gathering requirements and making the product calls.',
+        'Designing role-based access so each kind of user only sees and does what it should, with the permissions and security that implies.',
+        'Modelling members, classes, bookings and store data together in one relational schema.',
+        'Making database decisions I knew we would have to live with long-term, and weighing those technical calls against product priorities.',
       ],
       lessons: [
-        'Getting the data model and the roles right early made everything else simpler.',
-        'Building for real users keeps you honest about what actually matters.',
+        'Getting the architecture and database design right early made everything built on top of them simpler.',
+        'Permissions and a clear role model are far easier to design up front than to bolt on later.',
+        'Thinking about scale before you need it pays off, even on a smaller project.',
         'Running and maintaining a live system teaches you things a finished project never does.',
       ],
       note: {
-        label: 'Wearing two hats',
-        body: "Being both the project manager and the developer was the hardest part, and probably the most useful. I'm proud that the role-based structure has held up as the platform grew. If I started over, I'd spend even longer on the database design first, because almost every decision afterwards traced back to it.",
+        label: 'Wearing a lot of hats',
+        body: "In a small team, I ended up wearing a few different hats: contributing as a Full Stack Developer, helping shape product decisions, coordinating work, and taking part in architecture planning. The biggest challenge was balancing those responsibilities while keeping the project moving forward. I'm particularly proud of how the role-based structure and permissions model have scaled as the platform evolved. Looking back, one thing this project reinforced is just how valuable it is to invest time in architecture, database design and access control early, because so many later decisions build on those foundations.",
       },
     },
   },
   {
-    slug: 'melrescar',
-    title: 'MelresCar',
-    tier: 'selected',
-    category: 'Engineering',
-    domain: 'Vehicle rental management',
-    year: '2024',
+    slug: 'super-space-trip',
+    title: 'Super Space Trip',
+    tier: 'lab',
+    category: 'Lab',
+    domain: '2D mobile platform game',
+    year: '2021–2023',
     status: 'Source available',
     summary:
-      'A desktop application for managing vehicle rentals across cars, trucks, vans and motorcycles.',
-    roles: ['Project Manager', 'Back-End Developer'],
-    stack: ['C#', 'Windows Forms'],
-    image: '/Assets/Images/project5.png',
-    imageAlt: 'MelresCar vehicle rental management application',
+      'A 2D mobile platform game where a robot collects resources to repair its ship and escape the planet.',
+    roles: ['Project Manager', 'Full Stack Developer'],
+    stack: ['Unity', 'C#'],
+    tags: ['game', 'mobile', 'learning'],
+    image: '/Assets/Images/project1.png',
+    imageAlt: 'Super Space Trip 2D platform game',
     links: [
       {
         label: 'View on GitHub',
-        href: 'https://github.com/brunofilipefs96/MelresCar',
+        href: 'https://github.com/brunofilipefs96/Super-Space-Trip',
         kind: 'repo',
         external: true,
       },
     ],
-    detail: {
-      overview:
-        'A desktop application for managing vehicle rentals across several vehicle types: cars, trucks, vans and motorcycles. I focused on the back end, modelling the domain and the business logic that keeps a rental consistent, with a Windows Forms interface on top.',
-      architecture: {
-        description:
-          'A standard desktop setup: a Windows Forms interface on top of C# domain logic, with a data layer behind it.',
-        layers: [
-          {
-            label: 'Interface',
-            nodes: [{ label: 'Windows Forms UI', kind: 'app' }],
-          },
-          {
-            label: 'Logic (C#)',
-            nodes: [
-              { label: 'Vehicle types', kind: 'app' },
-              { label: 'Rental logic', kind: 'app' },
-              { label: 'Customer handling', kind: 'app' },
-            ],
-          },
-          {
-            label: 'Data',
-            nodes: [{ label: 'Persistence layer', kind: 'data' }],
-          },
-        ],
-      },
-      note: {
-        label: 'What stuck with me',
-        body: "I treated this like a real domain rather than a toy: modelling cars, trucks, vans and motorcycles without copy-pasting logic for each type. Getting the class hierarchy right early kept it clean, and it's where I picked up the habit of keeping the UI well away from the business logic.",
-      },
-    },
-  },
-  {
-    slug: 'aeromills',
-    title: 'AeroMills',
-    tier: 'selected',
-    category: 'Engineering',
-    domain: 'Aircraft rental management',
-    year: '2024',
-    status: 'Source available',
-    summary:
-      'An application for managing aircraft rentals: bookings, customer details and rental history.',
-    roles: ['Project Manager', 'Back-End Developer'],
-    stack: ['C++'],
-    image: '/Assets/Images/project4.png',
-    imageAlt: 'AeroMills aircraft rental management application',
-    links: [
-      {
-        label: 'View on GitHub',
-        href: 'https://github.com/brunofilipefs96/Aeromills',
-        kind: 'repo',
-        external: true,
-      },
-    ],
-    detail: {
-      overview:
-        'An application for managing aircraft rentals, covering bookings, customer information and rental history. Written in C++, this is where I worked closest to the fundamentals, building the data structures and logic myself instead of leaning on a framework.',
-      whatIBuilt: [
-        'The booking flow and the logic that tracks rental history.',
-        'Customer information handling.',
-        'The data structures underneath it all, in C++.',
-      ],
-      architecture: {
-        description:
-          'A C++ application where the core logic and data structures for bookings, customers and history are built directly, with no framework in between.',
-        layers: [
-          {
-            label: 'Application (C++)',
-            nodes: [
-              { label: 'Bookings', kind: 'app' },
-              { label: 'Customers', kind: 'app' },
-              { label: 'Rental history', kind: 'app' },
-            ],
-          },
-          {
-            label: 'Core',
-            nodes: [{ label: 'Custom data structures', kind: 'data' }],
-          },
-        ],
-      },
-      challenges: [
-        'Designing data structures for bookings and history without a framework doing it for me.',
-        'Managing memory and ownership carefully in C++.',
-      ],
-      note: {
-        label: 'Looking back',
-        body: "Doing this in plain C++ was humbling. Building the data structures by hand made me appreciate everything a framework usually does for you, and that has stuck with me every time I reach for one now.",
-      },
-    },
   },
   {
     slug: 'guess-the-pokemon',
@@ -234,30 +149,6 @@ export const projects: Project[] = [
     image: '/Assets/Images/project2.png',
     imageAlt: 'Orange Reef Adventure 2D arcade game',
     links: [],
-  },
-  {
-    slug: 'super-space-trip',
-    title: 'Super Space Trip',
-    tier: 'lab',
-    category: 'Lab',
-    domain: '2D mobile platform game',
-    year: '2021–2023',
-    status: 'Source available',
-    summary:
-      'A 2D mobile platform game where a robot collects resources to repair its ship and escape the planet.',
-    roles: ['Project Manager', 'Full Stack Developer'],
-    stack: ['Unity', 'C#'],
-    tags: ['game', 'mobile', 'learning'],
-    image: '/Assets/Images/project1.png',
-    imageAlt: 'Super Space Trip 2D platform game',
-    links: [
-      {
-        label: 'View on GitHub',
-        href: 'https://github.com/brunofilipefs96/Super-Space-Trip',
-        kind: 'repo',
-        external: true,
-      },
-    ],
   },
 ];
 
