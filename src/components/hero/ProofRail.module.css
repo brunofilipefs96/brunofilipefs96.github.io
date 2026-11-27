@@ -12,11 +12,11 @@
 }
 
 .label {
-  font-family: var(--font-mono);
-  font-size: var(--fs-100);
-  letter-spacing: var(--tracking-wide);
-  text-transform: uppercase;
-  color: var(--accent);
+  font-family: var(--font-body);
+  font-size: var(--fs-200);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-normal);
+  color: var(--text-1);
 }
 
 .list {
@@ -32,5 +32,5 @@
   padding: var(--space-1) var(--space-3);
   background: var(--bg-2);
   border: var(--border-thin);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-sm);
 }

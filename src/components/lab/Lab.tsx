@@ -1,8 +1,13 @@
+import type { CSSProperties } from 'react';
 import { labProjects } from '../../content/projects';
+import { useReveal } from '../../hooks/useReveal';
 import { SectionHeader } from '../ui/SectionHeader';
+import { FadeImage } from '../ui/FadeImage';
 import styles from './Lab.module.css';
 
 export function Lab() {
+  const { ref, revealed } = useReveal<HTMLUListElement>();
+
   if (labProjects.length === 0) return null;
 
   return (
@@ -15,12 +20,20 @@ export function Lab() {
           description="Games, prototypes and small experiments I built to try things out and enjoy myself. Less polished than the systems above, on purpose."
         />
 
-        <ul className={styles.grid}>
-          {labProjects.map((project) => (
-            <li key={project.slug} id={project.slug} className={styles.card}>
+        <ul
+          ref={ref}
+          className={`${styles.grid} ${revealed ? styles.revealed : ''}`}
+        >
+          {labProjects.map((project, index) => (
+            <li
+              key={project.slug}
+              id={project.slug}
+              className={styles.card}
+              style={{ '--i': index } as CSSProperties}
+            >
               {project.image && (
                 <div className={styles.thumb}>
-                  <img src={project.image} alt={project.imageAlt ?? project.title} loading="lazy" />
+                  <FadeImage src={project.image} alt={project.imageAlt ?? project.title} loading="lazy" />
                 </div>
               )}
 
@@ -39,7 +52,7 @@ export function Lab() {
                 )}
 
                 <div className={styles.cardFooter}>
-                  <span className={styles.stack}>{project.stack.join(' · ')}</span>
+                  <span className={styles.stack}>{project.stack.join(', ')}</span>
                   {project.links.length > 0 ? (
                     <span className={styles.links}>
                       {project.links.map((link) => (
@@ -51,7 +64,7 @@ export function Lab() {
                             ? { target: '_blank', rel: 'noopener noreferrer' }
                             : {})}
                         >
-                          {link.label} ↗
+                          {link.label}
                         </a>
                       ))}
                     </span>

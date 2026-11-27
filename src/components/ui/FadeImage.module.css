@@ -1,0 +1,15 @@
+.img {
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease);
+}
+
+.loaded {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .img {
+    opacity: 1;
+    transition: none;
+  }
+}

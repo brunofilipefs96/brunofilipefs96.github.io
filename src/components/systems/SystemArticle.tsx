@@ -1,5 +1,6 @@
 import type { Project } from '../../content/types';
 import { ArchitectureDiagram } from './ArchitectureDiagram';
+import { FadeImage } from '../ui/FadeImage';
 import styles from './SystemArticle.module.css';
 
 interface SystemArticleProps {
@@ -19,7 +20,7 @@ export function SystemArticle({ project, featured = false }: SystemArticleProps)
       <header className={styles.head}>
         {project.image && (
           <div className={styles.media}>
-            <img
+            <FadeImage
               src={project.image}
               alt={project.imageAlt ?? project.title}
               loading="lazy"
@@ -54,7 +55,7 @@ export function SystemArticle({ project, featured = false }: SystemArticleProps)
             </div>
             <div className={styles.fact}>
               <dt>My role</dt>
-              <dd>{project.roles.join(' · ')}</dd>
+              <dd>{project.roles.join(', ')}</dd>
             </div>
           </dl>
 
@@ -71,9 +72,6 @@ export function SystemArticle({ project, featured = false }: SystemArticleProps)
                       : {})}
                   >
                     {link.label}
-                    <span className={styles.linkArrow} aria-hidden="true">
-                      ↗
-                    </span>
                   </a>
                 </li>
               ))}

@@ -51,10 +51,10 @@
 }
 
 .label {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: var(--fs-100);
-  letter-spacing: var(--tracking-wide);
-  text-transform: uppercase;
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-normal);
   color: var(--text-1);
 }
 
@@ -90,14 +90,14 @@ a.value:hover {
 }
 
 .copy {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: var(--fs-100);
-  letter-spacing: var(--tracking-wide);
-  text-transform: uppercase;
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-normal);
   color: var(--text-0);
   background: var(--bg-2);
-  border: var(--border-thin);
-  border-radius: var(--radius-pill);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
   padding: var(--space-1) var(--space-4);
   transition: border-color var(--dur-fast) var(--ease);
 }

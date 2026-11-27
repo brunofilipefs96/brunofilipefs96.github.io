@@ -3,6 +3,8 @@ import type { SiteContent } from './types';
 export const site: SiteContent = {
   name: 'Bruno Silva',
   role: 'Full Stack Developer',
+  intro: "Hi, I'm Bruno, a full stack developer based in Porto.",
+  headline: 'I like building real systems and figuring out how all the pieces fit together.',
   positioning:
     "Hi, I'm Bruno, a full stack developer based in Porto. I like building real systems and figuring out how all the pieces fit together.",
   supportingLine:

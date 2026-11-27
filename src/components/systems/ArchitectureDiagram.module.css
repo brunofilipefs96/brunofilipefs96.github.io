@@ -33,10 +33,10 @@
 }
 
 .layerLabel {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: var(--fs-100);
-  letter-spacing: var(--tracking-wide);
-  text-transform: uppercase;
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-normal);
   color: var(--text-1);
 }
 

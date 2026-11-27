@@ -27,6 +27,7 @@ body {
   min-height: 100vh;
 }
 
+/* Faint drafting / graph-paper grid, fading out down the page */
 body::before {
   content: '';
   position: fixed;
@@ -36,9 +37,10 @@ body::before {
   background-image:
     linear-gradient(to right, var(--line) 1px, transparent 1px),
     linear-gradient(to bottom, var(--line) 1px, transparent 1px);
-  background-size: 64px 64px;
-  opacity: 0.12;
-  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 80%);
+  background-size: 46px 46px;
+  opacity: 0.45;
+  -webkit-mask-image: radial-gradient(ellipse 90% 70% at 50% -5%, #000 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse 90% 70% at 50% -5%, #000 20%, transparent 75%);
 }
 
 h1,
@@ -46,7 +48,7 @@ h2,
 h3,
 h4 {
   font-family: var(--font-display);
-  font-weight: var(--fw-semibold);
+  font-weight: var(--fw-medium);
   line-height: var(--lh-tight);
   letter-spacing: var(--tracking-tight);
   color: var(--text-0);
@@ -78,6 +80,11 @@ ol {
 button {
   font: inherit;
   cursor: pointer;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--text-on-accent);
 }
 
 :focus-visible {
@@ -122,12 +129,25 @@ button {
   padding-inline: var(--gutter);
 }
 
+/* Editorial kicker — short rule + label, not a tracked all-caps eyebrow */
 .eyebrow {
-  font-family: var(--font-mono);
-  font-size: var(--fs-100);
-  letter-spacing: var(--tracking-wide);
-  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-family: var(--font-body);
+  font-size: var(--fs-200);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-normal);
+  text-transform: none;
   color: var(--accent);
+}
+
+.eyebrow::before {
+  content: '';
+  width: 28px;
+  height: 1px;
+  background: currentColor;
+  flex: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

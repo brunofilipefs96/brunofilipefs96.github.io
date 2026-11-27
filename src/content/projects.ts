@@ -73,10 +73,6 @@ export const projects: Project[] = [
         'Thinking about scale before you need it pays off, even on a smaller project.',
         'Running and maintaining a live system teaches you things a finished project never does.',
       ],
-      note: {
-        label: 'Wearing a lot of hats',
-        body: "In a small team, I ended up wearing a few different hats: contributing as a Full Stack Developer, helping shape product decisions, coordinating work, and taking part in architecture planning. The biggest challenge was balancing those responsibilities while keeping the project moving forward. I'm particularly proud of how the role-based structure and permissions model have scaled as the platform evolved. Looking back, one thing this project reinforced is just how valuable it is to invest time in architecture, database design and access control early, because so many later decisions build on those foundations.",
-      },
     },
   },
   {

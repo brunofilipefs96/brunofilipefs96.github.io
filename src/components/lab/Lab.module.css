@@ -21,6 +21,32 @@
     border-color var(--dur-fast) var(--ease);
 }
 
+.grid:not(.revealed) .card {
+  opacity: 0;
+}
+
+.revealed .card {
+  animation: labFadeIn var(--dur-base) var(--ease) both;
+  animation-delay: calc(var(--i, 0) * 45ms);
+}
+
+@keyframes labFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grid .card,
+  .grid:not(.revealed) .card {
+    opacity: 1;
+    animation: none;
+  }
+}
+
 .card:hover,
 .card:focus-within {
   transform: translateY(-4px);
@@ -66,7 +92,7 @@
   font-size: var(--fs-100);
   color: var(--accent);
   background: var(--accent-soft);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-sm);
   padding: 2px var(--space-3);
 }
 
@@ -106,9 +132,9 @@
 }
 
 .private {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: var(--fs-100);
-  letter-spacing: var(--tracking-wide);
-  text-transform: uppercase;
+  font-style: italic;
+  letter-spacing: var(--tracking-normal);
   color: var(--text-1);
 }

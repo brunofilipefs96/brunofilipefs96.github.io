@@ -104,6 +104,8 @@ export interface SocialLink {
 export interface SiteContent {
   name: string;
   role: string;
+  intro: string;
+  headline: string;
   positioning: string;
   supportingLine: string;
   availability: string;

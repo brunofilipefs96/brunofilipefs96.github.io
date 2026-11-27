@@ -1,5 +1,6 @@
 import { site } from '../../content/site';
-import { projects } from '../../content/projects';
+import { about } from '../../content/about';
+import { FadeImage } from '../ui/FadeImage';
 import styles from './Hero.module.css';
 
 export function Hero() {
@@ -7,9 +8,9 @@ export function Hero() {
     <section id="overview" className={styles.hero} aria-labelledby="hero-title">
       <div className={`container ${styles.inner}`}>
         <div className={styles.copy}>
-          <p className={styles.eyebrow}>{site.name} · {site.role}</p>
+          <p className={styles.intro}>{site.intro}</p>
           <h1 id="hero-title" className={styles.title}>
-            {site.positioning}
+            {site.headline}
           </h1>
           <p className={styles.support}>{site.supportingLine}</p>
 
@@ -28,18 +29,23 @@ export function Hero() {
           </div>
         </div>
 
-        <div className={styles.mapPanel} aria-hidden="true">
-          <span className={styles.mapLabel}>system map</span>
-          <ul className={styles.mapNodes}>
-            {projects.slice(0, 5).map((project) => (
-              <li key={project.slug} className={styles.mapNode}>
-                <span className={styles.nodeDot} />
-                <span className={styles.nodeTitle}>{project.title}</span>
-                <span className={styles.nodeMeta}>{project.category}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
+        {about.portrait && (
+          <figure className={styles.portrait}>
+            <div className={styles.portraitFrame}>
+              <FadeImage
+                className={styles.portraitImg}
+                src={about.portrait}
+                alt={about.portraitAlt ?? site.name}
+                width={880}
+                height={1100}
+              />
+            </div>
+            <figcaption className={styles.caption}>
+              <span className={styles.captionName}>{site.name}</span>
+              <span className={styles.captionMeta}>{site.location}</span>
+            </figcaption>
+          </figure>
+        )}
       </div>
     </section>
   );
