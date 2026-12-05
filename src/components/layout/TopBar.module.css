@@ -78,6 +78,26 @@
   color: var(--accent);
 }
 
+.right {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(var(--space-3), 2vw, var(--space-4));
+  flex-shrink: 0;
+}
+
+.alt {
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-1);
+  white-space: nowrap;
+  transition: color var(--dur-fast) var(--ease);
+}
+
+.alt:hover {
+  color: var(--accent);
+}
+
 @media (min-width: 768px) {
   .nav {
     display: block;

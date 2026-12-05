@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { site } from '../../content/site';
+import { EditionLink } from '../../shared/EditionLink';
 import styles from './TopBar.module.css';
 
 const navItems = [
@@ -66,13 +67,22 @@ export function TopBar() {
             })}
           </ul>
         </nav>
-        <a
-          className={styles.cta}
-          href={`mailto:${site.email}`}
-          aria-label={`Email ${site.name}`}
-        >
-          Get in touch
-        </a>
+        <div className={styles.right}>
+          <EditionLink
+            href="/lab/"
+            className={styles.alt}
+            ariaLabel="Open the alternative edition of this site"
+          >
+            alt edition
+          </EditionLink>
+          <a
+            className={styles.cta}
+            href={`mailto:${site.email}`}
+            aria-label={`Email ${site.name}`}
+          >
+            Get in touch
+          </a>
+        </div>
       </div>
     </header>
   );

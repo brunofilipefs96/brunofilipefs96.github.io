@@ -4,6 +4,7 @@ import { about } from '../content/about';
 import { journey } from '../content/journey';
 import { stackGroups } from '../content/stack';
 import { flagshipProject, labProjects } from '../content/projects';
+import { EditionLink } from '../shared/EditionLink';
 
 /* ------------------------------------------------------------------ *
  *  Transmission — an alternate-reality cut of the portfolio.
@@ -200,9 +201,9 @@ export function App() {
           <i className="dot" /> SIGNAL · LIVE
         </span>
         <span className="sb-mid">TRANSMISSION {'//'} ALT EDITION</span>
-        <a className="sb-exit" href="/">
+        <EditionLink className="sb-exit" href="/">
           standard edition
-        </a>
+        </EditionLink>
       </header>
 
       <main>
@@ -467,7 +468,7 @@ function SignOffScene({
 
       <footer className="eot">
         <span>{'<<'} END OF TRANSMISSION {'>>'}</span>
-        <a href="/">Return to the standard edition</a>
+        <EditionLink href="/">Return to the standard edition</EditionLink>
       </footer>
     </section>
   );
