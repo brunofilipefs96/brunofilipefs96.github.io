@@ -107,33 +107,21 @@ function Torus({ className = '' }: { className?: string }) {
   );
 }
 
-/* Tribal swirl — sharp asymmetric blades curling one way, the Y2K signature */
-const BLADE_L = 'M120 120 C112 70 140 40 172 12 C156 52 146 90 120 120 Z';
-const BLADE_S = 'M120 120 C116 92 128 74 148 60 C138 84 130 102 120 120 Z';
-const TRIBAL_BLADES: ReadonlyArray<{ d: string; a: number }> = [
-  { d: BLADE_L, a: -16 },
-  { d: BLADE_S, a: 56 },
-  { d: BLADE_L, a: 128 },
-  { d: BLADE_S, a: 206 },
-  { d: BLADE_L, a: 292 },
-];
+/* Tribal flame — a sharp, flowing Y2K tribal ornament, the signature decal */
+const TRIBAL_FLAME =
+  'M44 158 C58 116 58 78 92 40 C98 78 100 100 116 112 C120 78 124 44 140 12 C150 46 154 78 166 104 C174 78 184 58 196 44 C204 82 206 122 188 158 C160 150 150 150 120 150 C92 150 74 150 44 158 Z';
+const TRIBAL_BARB =
+  'M120 150 C118 108 92 86 58 74 C92 70 118 92 128 112 C132 80 150 60 182 52 C150 66 136 92 132 126 C130 140 128 146 120 150 Z';
 
-function Blob({ className = '' }: { className?: string }) {
+function Blob({ className = '', barb = false }: { className?: string; barb?: boolean }) {
   return (
-    <svg className={`obj ${className}`} viewBox="0 0 240 240" aria-hidden="true" focusable="false">
-      <g fill="url(#g-iris)" stroke="rgba(31, 99, 224, 0.22)" strokeWidth="1.5" strokeLinejoin="round">
-        {TRIBAL_BLADES.map((b, i) => (
-          <path key={i} d={b.d} transform={`rotate(${b.a} 120 120)`} />
-        ))}
-      </g>
-    </svg>
-  );
-}
-
-function Spark({ className = '' }: { className?: string }) {
-  return (
-    <svg className={`spark ${className}`} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-      <path d="M12 0c1 6.5 5.5 11 12 12-6.5 1-11 5.5-12 12-1-6.5-5.5-11-12-12C6.5 11 11 6.5 12 0z" fill="currentColor" />
+    <svg className={`obj ${className}`} viewBox="0 0 240 180" aria-hidden="true" focusable="false">
+      <path
+        d={barb ? TRIBAL_BARB : TRIBAL_FLAME}
+        fill="url(#g-iris)"
+        stroke="rgba(31, 99, 224, 0.22)"
+        strokeWidth="1.5"
+      />
     </svg>
   );
 }
@@ -239,7 +227,6 @@ function HeroScene() {
       <Orb className="hero-orb" />
       <Torus className="hero-torus" />
       <Blob className="hero-blob" />
-      <Spark className="hero-spark-a" />
 
       <div className="hero-inner">
         <p className="hero-kicker">
@@ -451,7 +438,7 @@ function SignOffScene({
   const id = useId();
   return (
     <section className="scene signoff" id="contact" aria-labelledby={id}>
-      <Blob className="off-blob" />
+      <Blob className="off-blob" barb />
       <Reveal className="off-inner">
         <h2 id={id} className="off-title chrome">
           LET&apos;S BUILD
