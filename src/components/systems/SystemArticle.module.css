@@ -28,13 +28,12 @@
 .media {
   background: var(--bg-2);
   border-bottom: var(--border-thin);
-  aspect-ratio: 16 / 10;
 }
 
 .media img {
   width: 100%;
-  height: 100%;
-  object-fit: contain;
+  height: auto;
+  display: block;
 }
 
 .intro {
@@ -265,16 +264,6 @@
 }
 
 @media (min-width: 900px) {
-  .head {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .media {
-    border-bottom: none;
-    border-right: var(--border-thin);
-    aspect-ratio: auto;
-  }
-
   .twoCol {
     grid-template-columns: 1fr 1fr;
   }

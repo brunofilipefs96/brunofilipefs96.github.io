@@ -4,7 +4,7 @@ export const journey: JourneyMilestone[] = [
   {
     id: 'logicalis',
     period: 'Since Jan 2025',
-    title: 'Full Stack Developer · Logicalis',
+    title: 'Software Engineer · Logicalis',
     kind: 'work',
     summary:
       "Where I am now. I work on Contact Center 360, a platform for enterprise clients, and build the customer-facing web applications and integrations around it, mostly in Java, Spring Boot and Angular. A lot of the work is connecting systems through communication workflows and building what individual clients need. I also look after deployment and automation: the pipelines, containers and Azure services that get releases out reliably. It's my first time responsible for things running in production for real clients, which has changed how carefully I think about reliability.",

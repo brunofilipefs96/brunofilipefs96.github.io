@@ -11,7 +11,7 @@ export const projects: Project[] = [
     status: 'Live',
     summary:
       'A gym management platform with class scheduling and bookings, an online store, and separate areas for clients, administrators, personal trainers and staff.',
-    roles: ['Full Stack Developer', 'Product Owner', 'Project coordination'],
+    roles: ['Software Engineer', 'Product Owner', 'Project coordination'],
     stack: ['PHP', 'Laravel', 'PostgreSQL', 'JavaScript'],
     image: '/Assets/Images/project9.jpg',
     imageAlt: 'Top Performance & Rehab gym management platform',
@@ -85,7 +85,7 @@ export const projects: Project[] = [
     status: 'Source available',
     summary:
       'A 2D mobile platform game where a robot collects resources to repair its ship and escape the planet.',
-    roles: ['Project Manager', 'Full Stack Developer'],
+    roles: ['Project Manager', 'Software Engineer'],
     stack: ['Unity', 'C#'],
     tags: ['game', 'mobile', 'learning'],
     image: '/Assets/Images/project1.png',
@@ -109,7 +109,7 @@ export const projects: Project[] = [
     status: 'Playable',
     summary:
       'A small browser game that asks you to identify Pokémon by typing the name, built with plain web technologies.',
-    roles: ['Full Stack Developer'],
+    roles: ['Software Engineer'],
     stack: ['HTML', 'CSS', 'JavaScript'],
     tags: ['game', 'browser', 'for fun'],
     image: '/Assets/Images/project7.png',
@@ -139,7 +139,7 @@ export const projects: Project[] = [
     status: 'Prototype',
     summary:
       'A 2D mobile arcade game where you control an orange creature in the ocean and try to survive as long as you can.',
-    roles: ['Project Manager', 'Full Stack Developer'],
+    roles: ['Project Manager', 'Software Engineer'],
     stack: ['Godot', 'GDScript'],
     tags: ['game', 'mobile', 'prototype'],
     image: '/Assets/Images/project2.png',

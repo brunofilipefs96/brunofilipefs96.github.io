@@ -2,11 +2,11 @@ import type { SiteContent } from './types';
 
 export const site: SiteContent = {
   name: 'Bruno Silva',
-  role: 'Full Stack Developer',
-  intro: "Hi, I'm Bruno, a full stack developer based in Porto.",
+  role: 'Software Engineer',
+  intro: "Hi, I'm Bruno, a software engineer based in Porto.",
   headline: 'I like building real systems and figuring out how all the pieces fit together.',
   positioning:
-    "Hi, I'm Bruno, a full stack developer based in Porto. I like building real systems and figuring out how all the pieces fit together.",
+    "Hi, I'm Bruno, a software engineer based in Porto. I like building real systems and figuring out how all the pieces fit together.",
   supportingLine:
     "I work mostly with Java, Spring Boot and Angular, plus a fair bit of Docker and Kubernetes. This is where I keep the projects I'm proud of and the things I've picked up along the way.",
   availability: 'Currently building and learning at Logicalis Portugal',
