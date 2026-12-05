@@ -107,20 +107,25 @@ function Torus({ className = '' }: { className?: string }) {
   );
 }
 
-/* Tribal / aqua burst — the Y2K signature decal */
-const TRIBAL_LONG = 'M120 120 C104 82 110 38 120 14 C130 38 136 82 120 120 Z';
-const TRIBAL_SHORT = 'M120 120 C112 92 114 62 120 48 C126 62 128 92 120 120 Z';
+/* Tribal swirl — sharp asymmetric blades curling one way, the Y2K signature */
+const BLADE_L = 'M120 120 C112 70 140 40 172 12 C156 52 146 90 120 120 Z';
+const BLADE_S = 'M120 120 C116 92 128 74 148 60 C138 84 130 102 120 120 Z';
+const TRIBAL_BLADES: ReadonlyArray<{ d: string; a: number }> = [
+  { d: BLADE_L, a: -16 },
+  { d: BLADE_S, a: 56 },
+  { d: BLADE_L, a: 128 },
+  { d: BLADE_S, a: 206 },
+  { d: BLADE_L, a: 292 },
+];
 
 function Blob({ className = '' }: { className?: string }) {
-  const petals = [0, 45, 90, 135, 180, 225, 270, 315];
   return (
     <svg className={`obj ${className}`} viewBox="0 0 240 240" aria-hidden="true" focusable="false">
-      <g fill="url(#g-iris)">
-        {petals.map((a, i) => (
-          <path key={a} d={i % 2 ? TRIBAL_SHORT : TRIBAL_LONG} transform={`rotate(${a} 120 120)`} />
+      <g fill="url(#g-iris)" stroke="rgba(31, 99, 224, 0.22)" strokeWidth="1.5" strokeLinejoin="round">
+        {TRIBAL_BLADES.map((b, i) => (
+          <path key={i} d={b.d} transform={`rotate(${b.a} 120 120)`} />
         ))}
       </g>
-      <circle cx="120" cy="120" r="13" fill="#ffffff" opacity="0.92" />
     </svg>
   );
 }

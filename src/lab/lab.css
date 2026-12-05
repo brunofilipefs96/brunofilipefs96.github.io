@@ -545,12 +545,14 @@ main {
   position: relative;
   aspect-ratio: 16 / 10;
   overflow: hidden;
+  background: linear-gradient(135deg, #e9f3ff, #d6e8ff);
 }
 
 .panel-media img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  padding: clamp(1.2rem, 3vw, 2.4rem);
   display: block;
 }
 
@@ -635,6 +637,7 @@ main {
   }
   .panel-media {
     aspect-ratio: auto;
+    min-height: 100%;
   }
 }
 
