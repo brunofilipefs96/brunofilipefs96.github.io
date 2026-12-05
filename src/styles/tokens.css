@@ -1,24 +1,30 @@
 :root {
-  /* Light "drafting" palette — warm-neutral paper, ink, single garnet accent */
-  --bg-0: #e8e6df;
-  --bg-1: #f3f1ea;
-  --bg-2: #fdfcf8;
-  --text-0: #1a1915;
-  --text-1: #5f5c52;
-  --line: #d4cfc1;
-  --line-strong: #bfb9a8;
+  /* Light "blueprint" palette — cool paper, ink, deep petrol accent, one electric cyan pop */
+  --bg-0: #e8ebea;
+  --bg-1: #f1f4f3;
+  --bg-2: #ffffff;
+  --text-0: #14181b;
+  --text-1: #586169;
+  --line: #dde3e2;
+  --line-strong: #c6cdcc;
 
-  --accent: #8c1d2b;
-  --accent-strong: #6e1521;
-  --accent-soft: #efe1e1;
+  --accent: #0e5563;
+  --accent-strong: #0a434f;
+  --accent-soft: #dfecec;
 
-  --info: #2b55bf;
-  --info-soft: #e0e6f6;
-  --warning: #936511;
+  /* Sparing Y2K/acid pop — ties to the TOP cyan; never used for body text */
+  --accent-pop: #17b9d6;
+  --accent-gradient: linear-gradient(90deg, var(--accent) 0%, var(--accent-pop) 100%);
+  /* Fine halftone dot screen, reused as the site's signature texture */
+  --halftone: radial-gradient(circle, currentColor 0.9px, transparent 1.3px);
 
-  --text-on-accent: #fbfaf6;
+  --info: #2f5fb0;
+  --info-soft: #e1e8f4;
+  --warning: #9a6a16;
+
+  --text-on-accent: #f6fbfb;
   --focus-ring: var(--accent);
-  --overlay: rgba(26, 25, 21, 0.5);
+  --overlay: rgba(16, 24, 27, 0.5);
 
   --font-display: 'Newsreader', Georgia, 'Times New Roman', serif;
   --font-body: 'Hanken Grotesk', 'Segoe UI', system-ui, sans-serif;
@@ -68,8 +74,8 @@
   --radius-pill: 999px;
 
   --border-thin: 1px solid var(--line);
-  --shadow-1: 0 1px 2px rgba(40, 34, 20, 0.07);
-  --shadow-2: 0 24px 48px -28px rgba(40, 34, 20, 0.35);
+  --shadow-1: 0 1px 2px rgba(15, 35, 42, 0.08);
+  --shadow-2: 0 24px 48px -30px rgba(12, 42, 50, 0.3);
 
   --z-base: 0;
   --z-header: 100;

@@ -1,11 +1,13 @@
 import { site } from '../../content/site';
 import { about } from '../../content/about';
 import { FadeImage } from '../ui/FadeImage';
+import { CornerTicks } from '../ui/Deco';
 import styles from './Hero.module.css';
 
 export function Hero() {
   return (
     <section id="overview" className={styles.hero} aria-labelledby="hero-title">
+      <CornerTicks />
       <div className={`container ${styles.inner}`}>
         <div className={styles.copy}>
           <p className={styles.intro}>{site.intro}</p>
@@ -39,6 +41,7 @@ export function Hero() {
                 width={880}
                 height={1100}
               />
+              <span className={styles.portraitScreen} aria-hidden="true" />
             </div>
             <figcaption className={styles.caption}>
               <span className={styles.captionName}>{site.name}</span>

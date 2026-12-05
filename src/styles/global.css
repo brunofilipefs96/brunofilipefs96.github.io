@@ -27,22 +27,6 @@ body {
   min-height: 100vh;
 }
 
-/* Faint drafting / graph-paper grid, fading out down the page */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background-image:
-    linear-gradient(to right, var(--line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
-  background-size: 46px 46px;
-  opacity: 0.45;
-  -webkit-mask-image: radial-gradient(ellipse 90% 70% at 50% -5%, #000 20%, transparent 75%);
-  mask-image: radial-gradient(ellipse 90% 70% at 50% -5%, #000 20%, transparent 75%);
-}
-
 h1,
 h2,
 h3,
@@ -129,24 +113,25 @@ button {
   padding-inline: var(--gutter);
 }
 
-/* Editorial kicker — short rule + label, not a tracked all-caps eyebrow */
+/* Techno kicker — mono label with a gradient tick (Y2K/engineering cue) */
 .eyebrow {
   display: inline-flex;
   align-items: center;
   gap: var(--space-3);
-  font-family: var(--font-body);
-  font-size: var(--fs-200);
-  font-weight: var(--fw-semibold);
-  letter-spacing: var(--tracking-normal);
-  text-transform: none;
+  font-family: var(--font-mono);
+  font-size: var(--fs-100);
+  font-weight: var(--fw-medium);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
   color: var(--accent);
 }
 
 .eyebrow::before {
   content: '';
-  width: 28px;
-  height: 1px;
-  background: currentColor;
+  width: 22px;
+  height: 3px;
+  background: var(--accent-gradient);
+  border-radius: var(--radius-pill);
   flex: none;
 }
 

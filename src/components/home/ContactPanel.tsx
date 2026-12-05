@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { site } from '../../content/site';
+import { CornerTicks } from '../ui/Deco';
 import styles from './ContactPanel.module.css';
 
 export function ContactPanel() {
@@ -22,6 +23,7 @@ export function ContactPanel() {
     <section id="contact" className={styles.section} aria-labelledby="contact-title">
       <div className="container">
         <div className={styles.panel}>
+          <CornerTicks />
           <p className="eyebrow">Contact</p>
           <h2 id="contact-title" className={styles.title}>
             Get in touch

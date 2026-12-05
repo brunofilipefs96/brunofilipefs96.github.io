@@ -18,8 +18,15 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 100% 0%, var(--accent-soft), transparent 50%);
-  opacity: 0.5;
+  background-image:
+    radial-gradient(circle at 100% 0%, var(--accent-soft), transparent 55%),
+    radial-gradient(circle, color-mix(in srgb, var(--accent) 24%, transparent) 1px, transparent 1.6px);
+  background-size:
+    auto,
+    7px 7px;
+  -webkit-mask-image: radial-gradient(circle at 100% 0%, #000, transparent 72%);
+  mask-image: radial-gradient(circle at 100% 0%, #000, transparent 72%);
+  opacity: 0.75;
   pointer-events: none;
 }
 
