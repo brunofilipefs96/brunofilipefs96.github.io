@@ -4,7 +4,7 @@ export const journey: JourneyMilestone[] = [
   {
     id: 'logicalis',
     period: 'Since Jan 2025',
-    title: 'Software Engineer · Logicalis',
+    title: 'Software Engineer · Logicalis Portugal',
     kind: 'work',
     summary:
       "Where I am now. I work on Contact Center 360, a platform for enterprise clients, and build the customer-facing web applications and integrations around it, mostly in Java, Spring Boot and Angular. A lot of the work is connecting systems through communication workflows and building what individual clients need. I also look after deployment and automation: the pipelines, containers and Azure services that get releases out reliably. It's my first time responsible for things running in production for real clients, which has changed how carefully I think about reliability.",
@@ -24,7 +24,7 @@ export const journey: JourneyMilestone[] = [
   {
     id: 'internship',
     period: 'Sep–Nov 2024',
-    title: 'Software Engineer Internship · Logicalis',
+    title: 'Software Engineer Internship · Logicalis Portugal',
     kind: 'work',
     summary:
       'My first professional software role. I worked on a customer authentication system using Azure AI and voice recognition, and helped migrate an application from C# / .NET to Java / Spring Boot while building REST APIs and integrations. I also passed my Java and AWS Cloud Practitioner certifications around this time.',
