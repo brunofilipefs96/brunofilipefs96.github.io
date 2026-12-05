@@ -63,26 +63,26 @@ function GradientDefs() {
   return (
     <svg className="defs" aria-hidden="true" focusable="false">
       <defs>
-        <radialGradient id="g-orb" cx="34%" cy="28%" r="78%">
+        <radialGradient id="g-orb" cx="36%" cy="30%" r="80%">
           <stop offset="0%" stopColor="#ffffff" />
-          <stop offset="26%" stopColor="#8af7ff" />
-          <stop offset="62%" stopColor="#19e3ff" />
-          <stop offset="100%" stopColor="#0a1b6b" />
+          <stop offset="30%" stopColor="#b8f3ff" />
+          <stop offset="62%" stopColor="#38b6ff" />
+          <stop offset="100%" stopColor="#1f63e0" />
         </radialGradient>
-        <radialGradient id="g-plasma" cx="38%" cy="30%" r="80%">
-          <stop offset="0%" stopColor="#ffd6f6" />
-          <stop offset="40%" stopColor="#ff2fd0" />
-          <stop offset="100%" stopColor="#2a0355" />
+        <radialGradient id="g-plasma" cx="36%" cy="30%" r="80%">
+          <stop offset="0%" stopColor="#ffffff" />
+          <stop offset="42%" stopColor="#cfc6ff" />
+          <stop offset="100%" stopColor="#2f8bff" />
         </radialGradient>
         <linearGradient id="g-iris" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#19e3ff" />
-          <stop offset="50%" stopColor="#ff2fd0" />
-          <stop offset="100%" stopColor="#c6ff3a" />
+          <stop offset="0%" stopColor="#15c6e6" />
+          <stop offset="50%" stopColor="#2f8bff" />
+          <stop offset="100%" stopColor="#b7a6ff" />
         </linearGradient>
         <linearGradient id="g-ring" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#c6ff3a" />
-          <stop offset="55%" stopColor="#19e3ff" />
-          <stop offset="100%" stopColor="#ff2fd0" />
+          <stop offset="0%" stopColor="#b7a6ff" />
+          <stop offset="50%" stopColor="#2f8bff" />
+          <stop offset="100%" stopColor="#15c6e6" />
         </linearGradient>
       </defs>
     </svg>
@@ -101,19 +101,26 @@ function Orb({ className = '', variant = 'cyan' }: { className?: string; variant
 function Torus({ className = '' }: { className?: string }) {
   return (
     <svg className={`obj ${className}`} viewBox="0 0 220 220" aria-hidden="true" focusable="false">
-      <circle cx="110" cy="110" r="78" fill="none" stroke="url(#g-ring)" strokeWidth="26" />
-      <circle cx="110" cy="110" r="78" fill="none" stroke="#ffffff" strokeWidth="3" opacity="0.35" />
+      <circle cx="110" cy="110" r="80" fill="none" stroke="url(#g-ring)" strokeWidth="15" />
+      <circle cx="110" cy="110" r="80" fill="none" stroke="#ffffff" strokeWidth="2.5" opacity="0.55" />
     </svg>
   );
 }
 
+/* Tribal / aqua burst — the Y2K signature decal */
+const TRIBAL_LONG = 'M120 120 C104 82 110 38 120 14 C130 38 136 82 120 120 Z';
+const TRIBAL_SHORT = 'M120 120 C112 92 114 62 120 48 C126 62 128 92 120 120 Z';
+
 function Blob({ className = '' }: { className?: string }) {
+  const petals = [0, 45, 90, 135, 180, 225, 270, 315];
   return (
     <svg className={`obj ${className}`} viewBox="0 0 240 240" aria-hidden="true" focusable="false">
-      <path
-        fill="url(#g-iris)"
-        d="M168 44c26 18 44 44 40 72s-30 48-54 66-46 34-72 28-48-30-52-60 6-62 28-86 56-30 86-20c18 6 10 2 18 0z"
-      />
+      <g fill="url(#g-iris)">
+        {petals.map((a, i) => (
+          <path key={a} d={i % 2 ? TRIBAL_SHORT : TRIBAL_LONG} transform={`rotate(${a} 120 120)`} />
+        ))}
+      </g>
+      <circle cx="120" cy="120" r="13" fill="#ffffff" opacity="0.92" />
     </svg>
   );
 }
@@ -228,7 +235,6 @@ function HeroScene() {
       <Torus className="hero-torus" />
       <Blob className="hero-blob" />
       <Spark className="hero-spark-a" />
-      <Spark className="hero-spark-b" />
 
       <div className="hero-inner">
         <p className="hero-kicker">
