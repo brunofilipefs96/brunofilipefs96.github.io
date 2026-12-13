@@ -21,10 +21,41 @@ body {
   line-height: var(--lh-normal);
   color: var(--text-0);
   background-color: var(--bg-0);
+  background-image: radial-gradient(ellipse at 50% 30%, #f4e7c5 0%, #ecdbb0 50%, #dcc08a 100%);
+  background-attachment: fixed;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
   min-height: 100vh;
+}
+
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+body::before {
+  opacity: 0.32;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='320' height='320'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .32  0 0 0 0 .15  0 0 0 .55 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+
+body::after {
+  box-shadow: inset 0 0 160px 24px rgba(122, 84, 38, 0.5);
+  border: 1px solid rgba(138, 106, 63, 0.55);
+  outline: 1px solid rgba(138, 106, 63, 0.4);
+  outline-offset: -7px;
+  margin: 8px;
+  z-index: 200;
+}
+
+#root {
+  position: relative;
+  z-index: 1;
 }
 
 h1,
@@ -32,9 +63,9 @@ h2,
 h3,
 h4 {
   font-family: var(--font-display);
-  font-weight: var(--fw-medium);
+  font-weight: var(--fw-semibold);
   line-height: var(--lh-tight);
-  letter-spacing: var(--tracking-tight);
+  letter-spacing: 0.01em;
   color: var(--text-0);
 }
 
@@ -113,26 +144,26 @@ button {
   padding-inline: var(--gutter);
 }
 
-/* Techno kicker — mono label with a gradient tick (Y2K/engineering cue) */
 .eyebrow {
   display: inline-flex;
   align-items: center;
   gap: var(--space-3);
   font-family: var(--font-mono);
-  font-size: var(--fs-100);
-  font-weight: var(--fw-medium);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font-size: var(--fs-300);
+  letter-spacing: 0.22em;
   color: var(--accent);
 }
 
-.eyebrow::before {
-  content: '';
-  width: 22px;
-  height: 3px;
-  background: var(--accent-gradient);
-  border-radius: var(--radius-pill);
-  flex: none;
+.eyebrow::before,
+.eyebrow::after {
+  content: '❧';
+  font-size: 0.9em;
+  color: var(--gold);
+  letter-spacing: 0;
+}
+
+.eyebrow::after {
+  transform: scaleX(-1);
 }
 
 @media (prefers-reduced-motion: reduce) {

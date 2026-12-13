@@ -13,12 +13,12 @@
   display: flex;
   flex-direction: column;
   background: var(--bg-1);
-  border: var(--border-thin);
-  border-radius: var(--radius-md);
-  overflow: hidden;
+  border: 2px solid var(--sepia);
+  padding: 8px;
+  box-shadow: var(--shadow-1);
   transition:
-    transform var(--dur-fast) var(--ease),
-    border-color var(--dur-fast) var(--ease);
+    transform var(--dur-base) var(--ease),
+    box-shadow var(--dur-base) var(--ease);
 }
 
 .grid:not(.revealed) .card {
@@ -47,16 +47,22 @@
   }
 }
 
-.card:hover,
-.card:focus-within {
-  transform: translateY(-4px);
-  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+.card:nth-child(odd):hover,
+.card:nth-child(odd):focus-within {
+  transform: translateY(-5px) rotate(-0.6deg);
+  box-shadow: var(--shadow-2);
+}
+
+.card:nth-child(even):hover,
+.card:nth-child(even):focus-within {
+  transform: translateY(-5px) rotate(0.6deg);
+  box-shadow: var(--shadow-2);
 }
 
 .thumb {
   position: relative;
   background: var(--bg-2);
-  border-bottom: var(--border-thin);
+  border: 1px solid var(--line-strong);
 }
 
 .thumb img {
@@ -69,7 +75,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
-  padding: var(--space-4);
+  padding: var(--space-4) var(--space-3) var(--space-2);
   flex: 1;
 }
 
@@ -78,7 +84,7 @@
 }
 
 .summary {
-  font-size: var(--fs-200);
+  font-size: var(--fs-300);
   color: var(--text-1);
 }
 
@@ -89,11 +95,11 @@
 }
 
 .tag {
-  font-size: var(--fs-100);
+  font-family: var(--font-mono);
+  font-size: var(--fs-200);
   color: var(--accent);
-  background: var(--accent-soft);
-  border-radius: var(--radius-sm);
-  padding: 2px var(--space-3);
+  border: 1px solid rgba(142, 42, 28, 0.4);
+  padding: 0 var(--space-2);
 }
 
 .cardFooter {
@@ -104,12 +110,12 @@
   gap: var(--space-2) var(--space-3);
   margin-top: auto;
   padding-top: var(--space-3);
-  border-top: var(--border-thin);
+  border-top: 1px dashed var(--line-strong);
 }
 
 .stack {
   font-family: var(--font-mono);
-  font-size: var(--fs-100);
+  font-size: var(--fs-200);
   color: var(--text-1);
 }
 
@@ -121,8 +127,9 @@
 
 .link {
   flex-shrink: 0;
-  font-size: var(--fs-200);
-  font-weight: var(--fw-semibold);
+  font-family: var(--font-fell);
+  font-style: italic;
+  font-size: var(--fs-300);
   color: var(--accent);
   transition: opacity var(--dur-fast) var(--ease);
 }
@@ -132,8 +139,8 @@
 }
 
 .private {
-  font-family: var(--font-body);
-  font-size: var(--fs-100);
+  font-family: var(--font-fell);
+  font-size: var(--fs-200);
   font-style: italic;
   letter-spacing: var(--tracking-normal);
   color: var(--text-1);

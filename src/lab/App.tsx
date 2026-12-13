@@ -6,11 +6,8 @@ import { stackGroups } from '../content/stack';
 import { flagshipProject, labProjects } from '../content/projects';
 import { EditionLink } from '../shared/EditionLink';
 
-/* ------------------------------------------------------------------ *
- *  Transmission — an alternate-reality cut of the portfolio.
- *  Electric chrome dreamscape: acidwave + Y2K + halftone + vector
- *  surrealism. Same content as the standard edition, different world.
- * ------------------------------------------------------------------ */
+/* Transmission: the futuristic cut of the portfolio. Same content as the
+   standard "chronicle" edition, received from the other end of time. */
 
 /** Reveal-on-scroll via IntersectionObserver (fires once). */
 function useInView<T extends HTMLElement>() {
@@ -58,82 +55,16 @@ function Reveal({
   );
 }
 
-/* ---------- Vector-surreal objects (inline SVG, chrome gradients) ---------- */
+/* ---------- HUD pieces ---------- */
 
-function GradientDefs() {
+function Brackets() {
   return (
-    <svg className="defs" aria-hidden="true" focusable="false">
-      <defs>
-        <radialGradient id="g-orb" cx="36%" cy="30%" r="80%">
-          <stop offset="0%" stopColor="#ffffff" />
-          <stop offset="30%" stopColor="#b8f3ff" />
-          <stop offset="62%" stopColor="#38b6ff" />
-          <stop offset="100%" stopColor="#1f63e0" />
-        </radialGradient>
-        <radialGradient id="g-plasma" cx="36%" cy="30%" r="80%">
-          <stop offset="0%" stopColor="#ffffff" />
-          <stop offset="42%" stopColor="#cfc6ff" />
-          <stop offset="100%" stopColor="#2f8bff" />
-        </radialGradient>
-        <linearGradient id="g-iris" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#15c6e6" />
-          <stop offset="50%" stopColor="#2f8bff" />
-          <stop offset="100%" stopColor="#b7a6ff" />
-        </linearGradient>
-        <linearGradient id="g-ring" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#b7a6ff" />
-          <stop offset="50%" stopColor="#2f8bff" />
-          <stop offset="100%" stopColor="#15c6e6" />
-        </linearGradient>
-      </defs>
-    </svg>
-  );
-}
-
-function Orb({ className = '', variant = 'cyan' }: { className?: string; variant?: 'cyan' | 'plasma' }) {
-  return (
-    <svg className={`obj ${className}`} viewBox="0 0 200 200" aria-hidden="true" focusable="false">
-      <circle cx="100" cy="100" r="92" fill={variant === 'plasma' ? 'url(#g-plasma)' : 'url(#g-orb)'} />
-      <ellipse cx="72" cy="64" rx="34" ry="20" fill="#ffffff" opacity="0.45" />
-    </svg>
-  );
-}
-
-function Torus({ className = '' }: { className?: string }) {
-  return (
-    <svg className={`obj ${className}`} viewBox="0 0 220 220" aria-hidden="true" focusable="false">
-      <circle cx="110" cy="110" r="80" fill="none" stroke="url(#g-ring)" strokeWidth="15" />
-      <circle cx="110" cy="110" r="80" fill="none" stroke="#ffffff" strokeWidth="2.5" opacity="0.55" />
-    </svg>
-  );
-}
-
-/* Tribal flame — a sharp, flowing Y2K tribal ornament, the signature decal */
-const TRIBAL_FLAME =
-  'M44 158 C58 116 58 78 92 40 C98 78 100 100 116 112 C120 78 124 44 140 12 C150 46 154 78 166 104 C174 78 184 58 196 44 C204 82 206 122 188 158 C160 150 150 150 120 150 C92 150 74 150 44 158 Z';
-const TRIBAL_BARB =
-  'M120 150 C118 108 92 86 58 74 C92 70 118 92 128 112 C132 80 150 60 182 52 C150 66 136 92 132 126 C130 140 128 146 120 150 Z';
-
-function Blob({ className = '', barb = false }: { className?: string; barb?: boolean }) {
-  return (
-    <svg className={`obj ${className}`} viewBox="0 0 240 180" aria-hidden="true" focusable="false">
-      <path
-        d={barb ? TRIBAL_BARB : TRIBAL_FLAME}
-        fill="url(#g-iris)"
-        stroke="rgba(31, 99, 224, 0.22)"
-        strokeWidth="1.5"
-      />
-    </svg>
-  );
-}
-
-function RegMark({ className = '' }: { className?: string }) {
-  return (
-    <svg className={`reg ${className}`} viewBox="0 0 40 40" aria-hidden="true" focusable="false">
-      <circle cx="20" cy="20" r="11" fill="none" stroke="currentColor" strokeWidth="1.5" />
-      <line x1="20" y1="2" x2="20" y2="38" stroke="currentColor" strokeWidth="1.5" />
-      <line x1="2" y1="20" x2="38" y2="20" stroke="currentColor" strokeWidth="1.5" />
-    </svg>
+    <span className="brackets" aria-hidden="true">
+      <i className="bk tl" />
+      <i className="bk tr" />
+      <i className="bk bl" />
+      <i className="bk br" />
+    </span>
   );
 }
 
@@ -191,18 +122,27 @@ export function App() {
 
   return (
     <div className="lab">
-      <GradientDefs />
       <div className="progress" aria-hidden="true" />
-      <div className="grain" aria-hidden="true" />
+      <div className="aura" aria-hidden="true" />
+      <div className="gridlines" aria-hidden="true" />
 
-      {/* status bar */}
       <header className="statusbar">
         <span className="sb-live">
-          <i className="dot" /> SIGNAL · LIVE
+          <i className="dot" /> Signal live · Transmission
         </span>
-        <span className="sb-mid">TRANSMISSION {'//'} ALT EDITION</span>
-        <EditionLink className="sb-exit" href="/">
-          standard edition
+        <nav className="sb-nav" aria-label="Sections">
+          <a href="#systems"><b>/01</b> Systems</a>
+          <a href="#journey"><b>/02</b> Timeline</a>
+          <a href="#stack"><b>/03</b> Stack</a>
+          <a href="#lab"><b>/04</b> Fun</a>
+          <a href="#contact"><b>/05</b> Contact</a>
+        </nav>
+        <EditionLink
+          className="sb-exit"
+          href="/"
+          ariaLabel="Return to the standard, medieval edition of this site"
+        >
+          ↶ Return to the chronicle
         </EditionLink>
       </header>
 
@@ -224,27 +164,52 @@ export function App() {
 function HeroScene() {
   return (
     <section className="scene hero" id="top">
-      <div className="sky" aria-hidden="true" />
-      <Orb className="hero-orb" />
-      <Torus className="hero-torus" />
-      <Blob className="hero-blob" />
-
+      <div className="floor" aria-hidden="true" />
       <div className="hero-inner">
-        <p className="hero-kicker">
-          <RegMark /> {site.role} · {site.location}
-        </p>
-        <h1 className="hero-title chrome">
-          <span>BRUNO</span>
-          <span>SILVA</span>
-        </h1>
-        <p className="hero-sub">{site.intro}</p>
-        <a className="scroll-cue" href="#signal" aria-label="Scroll to enter">
-          <span>enter</span>
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <path d="M12 4v15M6 13l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2" />
-          </svg>
-        </a>
+        <div className="hero-copy">
+          <p className="hero-kicker">◇ {site.role} · Porto node</p>
+          <h1 className="hero-title holo-text">
+            <span>BRUNO</span>
+            <span>SILVA</span>
+          </h1>
+          <p className="hero-tag">building real systems.</p>
+          <p className="hero-sub">{site.intro} Same story as the chronicle, received from the other end of time.</p>
+          <dl className="readouts">
+            <div>
+              <dt>Live systems</dt>
+              <dd>01</dd>
+            </div>
+            <div>
+              <dt>Current node</dt>
+              <dd>Logicalis</dd>
+            </div>
+            <div>
+              <dt>Base</dt>
+              <dd>Porto, PT</dd>
+            </div>
+          </dl>
+        </div>
+
+        {about.portrait && (
+          <figure className="holo">
+            <span className="holo-ring" aria-hidden="true" />
+            <Brackets />
+            <div className="holo-img">
+              <img src={about.portrait} alt={about.portraitAlt ?? site.name} />
+            </div>
+            <span className="holo-scan" aria-hidden="true" />
+            <figcaption className="holo-id">
+              ID <b>BRUNO.SILVA</b> · ONLINE
+            </figcaption>
+          </figure>
+        )}
       </div>
+      <a className="scroll-cue" href="#signal" aria-label="Scroll to the next section">
+        <span>scroll</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M12 4v15M6 13l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2" />
+        </svg>
+      </a>
     </section>
   );
 }
@@ -254,7 +219,6 @@ function SignalScene() {
   const words = site.headline.split(' ');
   return (
     <section className="scene signal" id="signal">
-      <Torus className="sig-torus" />
       <h2 className="sig-line">
         {words.map((w, i) => (
           <Reveal as="span" key={`${w}-${i}`} className="word" delay={i * 55}>
@@ -276,14 +240,14 @@ function FlagshipScene() {
     <section className="scene flagship" id="systems">
       <Reveal className="sec-head">
         <span className="sec-no">01</span>
-        <h2 className="sec-title chrome-soft">Flagship system</h2>
+        <h2 className="sec-title">Flagship system</h2>
       </Reveal>
 
       <Reveal className="panel" delay={80}>
+        <Brackets />
         <div className="panel-media">
           {p.image && <img src={p.image} alt={p.imageAlt ?? p.title} loading="lazy" />}
-          <span className="halftone" aria-hidden="true" />
-          <span className="panel-status">{p.status}</span>
+          <span className="panel-status">● {p.status}</span>
         </div>
         <div className="panel-body">
           <p className="panel-domain">{p.domain}</p>
@@ -314,7 +278,7 @@ function TimelineScene() {
     <section className="scene timeline" id="journey">
       <Reveal className="sec-head">
         <span className="sec-no">02</span>
-        <h2 className="sec-title chrome-soft">The signal path</h2>
+        <h2 className="sec-title">The signal path</h2>
       </Reveal>
       <ol className="tl">
         {journey.map((m, i) => (
@@ -342,12 +306,11 @@ function StackScene() {
     <section className="scene stack" id="stack">
       <Reveal className="sec-head">
         <span className="sec-no">03</span>
-        <h2 className="sec-title chrome-soft">What I run on</h2>
+        <h2 className="sec-title">What I run on</h2>
       </Reveal>
       <div className="grid">
         {stackGroups.map((g, i) => (
           <Reveal key={g.id} className="tile" delay={i * 50}>
-            <div className="tile-glow" aria-hidden="true" />
             <h3 className="tile-name">{g.name}</h3>
             <Chips items={g.items} />
             <p className="tile-usage">{g.usage}</p>
@@ -364,7 +327,7 @@ function ArcadeScene() {
     <section className="scene arcade" id="lab">
       <Reveal className="sec-head">
         <span className="sec-no">04</span>
-        <h2 className="sec-title chrome-soft">Built for fun</h2>
+        <h2 className="sec-title">Built for fun</h2>
       </Reveal>
       <div className="cart-row">
         {labProjects.map((p, i) => (
@@ -400,10 +363,9 @@ function ArcadeScene() {
 function AboutScene() {
   return (
     <section className="scene about" id="about">
-      <Orb className="about-orb" variant="plasma" />
       <Reveal className="sec-head">
         <span className="sec-no">05</span>
-        <h2 className="sec-title chrome-soft">Who is transmitting</h2>
+        <h2 className="sec-title">Who is transmitting</h2>
       </Reveal>
       <div className="about-grid">
         <div className="about-copy">
@@ -417,7 +379,6 @@ function AboutScene() {
           {about.portrait && (
             <figure className="portrait">
               <img src={about.portrait} alt={about.portraitAlt ?? site.name} loading="lazy" />
-              <span className="halftone" aria-hidden="true" />
             </figure>
           )}
           <p className="learn-label">Currently decoding</p>
@@ -439,9 +400,8 @@ function SignOffScene({
   const id = useId();
   return (
     <section className="scene signoff" id="contact" aria-labelledby={id}>
-      <Blob className="off-blob" barb />
       <Reveal className="off-inner">
-        <h2 id={id} className="off-title chrome">
+        <h2 id={id} className="off-title holo-text">
           LET&apos;S BUILD
           <br />
           SOMETHING
@@ -467,8 +427,8 @@ function SignOffScene({
       </Reveal>
 
       <footer className="eot">
-        <span>{'<<'} END OF TRANSMISSION {'>>'}</span>
-        <EditionLink href="/">Return to the standard edition</EditionLink>
+        <span>{'<<'} End of transmission {'>>'}</span>
+        <EditionLink href="/">↶ Return to the chronicle</EditionLink>
       </footer>
     </section>
   );

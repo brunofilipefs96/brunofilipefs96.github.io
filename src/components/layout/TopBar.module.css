@@ -2,9 +2,10 @@
   position: sticky;
   top: 0;
   z-index: var(--z-header);
-  background: color-mix(in srgb, var(--bg-0) 82%, transparent);
-  backdrop-filter: blur(12px);
-  border-bottom: var(--border-thin);
+  background: color-mix(in srgb, #efe0b8 86%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line-strong);
+  box-shadow: 0 1px 0 rgba(246, 234, 208, 0.6);
 }
 
 .inner {
@@ -17,21 +18,18 @@
 
 .logo {
   font-family: var(--font-display);
-  font-weight: var(--fw-semibold);
-  font-size: var(--fs-400);
-  letter-spacing: var(--tracking-tight);
+  font-weight: 800;
+  font-size: var(--fs-300);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
   display: inline-flex;
   align-items: center;
   gap: var(--space-3);
   white-space: nowrap;
 }
 
-.logoMark {
-  width: 11px;
-  height: 11px;
-  border-radius: 2px;
-  background: var(--accent);
-  flex: none;
+.logoDot {
+  color: var(--accent);
 }
 
 .nav {
@@ -45,7 +43,8 @@
 }
 
 .navLink {
-  font-size: clamp(0.75rem, 0.45rem + 0.6vw, var(--fs-200));
+  font-family: var(--font-mono);
+  font-size: clamp(0.85rem, 0.55rem + 0.6vw, 1.05rem);
   white-space: nowrap;
   color: var(--text-1);
   transition: color var(--dur-fast) var(--ease);
@@ -55,16 +54,29 @@
   color: var(--text-0);
 }
 
+.navLink::before {
+  content: '❧ ';
+  color: var(--gold);
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease);
+}
+
 .navLinkActive {
-  color: var(--text-0);
+  color: var(--accent);
+}
+
+.navLinkActive::before {
+  opacity: 1;
 }
 
 .cta {
-  font-size: var(--fs-200);
+  font-family: var(--font-display);
+  font-size: 0.75rem;
   font-weight: var(--fw-semibold);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   padding: var(--space-2) var(--space-4);
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-sm);
+  border: 1px solid var(--text-0);
   color: var(--text-0);
   white-space: nowrap;
   flex-shrink: 0;
@@ -86,9 +98,9 @@
 }
 
 .alt {
-  font-size: 0.68rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  font-family: var(--font-fell);
+  font-style: italic;
+  font-size: var(--fs-300);
   color: var(--text-1);
   white-space: nowrap;
   transition: color var(--dur-fast) var(--ease);
@@ -98,8 +110,14 @@
   color: var(--accent);
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1120px) {
   .nav {
     display: block;
+  }
+}
+
+@media (max-width: 560px) {
+  .cta {
+    display: none;
   }
 }

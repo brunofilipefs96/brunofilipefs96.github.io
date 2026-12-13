@@ -3,6 +3,7 @@ import type { JourneyMilestone } from './types';
 export const journey: JourneyMilestone[] = [
   {
     id: 'logicalis',
+    map: { place: 'Logicalis', year: '2025' },
     period: 'Since Jan 2025',
     title: 'Software Engineer · Logicalis Portugal',
     kind: 'work',
@@ -13,6 +14,7 @@ export const journey: JourneyMilestone[] = [
   },
   {
     id: 'top-performance',
+    map: { place: 'Top Performance', year: '2024' },
     period: 'Since 2024',
     title: 'Top Performance & Rehab',
     kind: 'project',
@@ -23,6 +25,7 @@ export const journey: JourneyMilestone[] = [
   },
   {
     id: 'internship',
+    map: { place: 'First Internship', year: '2024' },
     period: 'Sep–Nov 2024',
     title: 'Software Engineer Internship · Logicalis Portugal',
     kind: 'work',
@@ -32,6 +35,7 @@ export const journey: JourneyMilestone[] = [
   },
   {
     id: 'atec',
+    map: { place: 'ATEC', year: '2023' },
     period: '2023–2024',
     title: 'ATEC · Academia de Formação',
     kind: 'education',
@@ -41,6 +45,7 @@ export const journey: JourneyMilestone[] = [
   },
   {
     id: 'learning-by-building',
+    map: { place: 'Learning by Building', year: '2021' },
     period: '2021–2024',
     title: 'Learning by building',
     kind: 'project',
@@ -50,6 +55,7 @@ export const journey: JourneyMilestone[] = [
   },
   {
     id: 'gondomar',
+    map: { place: 'Gondomar', year: '2012' },
     period: '2012–2015',
     title: 'Escola Secundária de Gondomar',
     kind: 'education',

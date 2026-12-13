@@ -3,21 +3,33 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#070415" />
+    <meta name="theme-color" content="#f4f7fb" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
-    <title>Bruno Silva — Transmission</title>
+    <title>Bruno Silva · Transmission</title>
     <meta
       name="description"
-      content="An alternate-reality cut of Bruno Silva's portfolio — software engineer, Porto. Same work, different frequency."
+      content="The futuristic cut of Bruno Silva's portfolio. Software engineer in Porto. Same work, received from the other end of time."
     />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;700;900&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;500;700;800&family=Space+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap"
       rel="stylesheet"
     />
+    <script>
+      try {
+        if (sessionStorage.getItem('edition-switch')) {
+          document.documentElement.classList.add('edition-arriving');
+          setTimeout(function () { document.documentElement.classList.remove('edition-arriving'); }, 2500);
+        }
+      } catch (e) {}
+    </script>
+    <style>
+      html.edition-arriving, html.edition-arriving body { background: #f4f7fb; }
+      html.edition-arriving #root { visibility: hidden; }
+    </style>
   </head>
   <body>
     <div id="root"></div>
