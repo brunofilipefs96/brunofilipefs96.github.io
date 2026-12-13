@@ -82,7 +82,7 @@ export const projects: Project[] = [
     category: 'Lab',
     domain: '2D mobile platform game',
     year: '2021–2023',
-    status: 'Source available',
+    status: 'Source private',
     summary:
       'A 2D mobile platform game where a robot collects resources to repair its ship and escape the planet.',
     roles: ['Project Manager', 'Software Engineer'],
@@ -90,14 +90,7 @@ export const projects: Project[] = [
     tags: ['game', 'mobile', 'learning'],
     image: '/Assets/Images/project1.png',
     imageAlt: 'Super Space Trip 2D platform game',
-    links: [
-      {
-        label: 'View on GitHub',
-        href: 'https://github.com/brunofilipefs96/Super-Space-Trip',
-        kind: 'repo',
-        external: true,
-      },
-    ],
+    links: [],
   },
   {
     slug: 'guess-the-pokemon',
