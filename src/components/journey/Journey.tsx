@@ -1,7 +1,8 @@
 import type { CSSProperties } from 'react';
-import { journey } from '../../content/journey';
+import { journey, roadMap } from '../../content/journey';
 import type { MilestoneKind } from '../../content/types';
 import { useReveal } from '../../hooks/useReveal';
+import { Medal } from '../ui/Deco';
 import { SectionHeader } from '../ui/SectionHeader';
 import { RoadMap } from './RoadMap';
 import styles from './Journey.module.css';
@@ -24,8 +25,6 @@ function splitLead(text: string): [string, string] {
   return [lead, sentences.slice(i).join(' ')];
 }
 
-const chronological = [...journey].reverse();
-
 export function Journey() {
   const map = useReveal<HTMLDivElement>();
   const list = useReveal<HTMLOListElement>();
@@ -41,7 +40,8 @@ export function Journey() {
         />
 
         <div ref={map.ref}>
-          <RoadMap milestones={chronological} revealed={map.revealed} />
+          <RoadMap data={roadMap} revealed={map.revealed} />
+          <RoadMap data={roadMap} revealed={map.revealed} orientation="vertical" />
         </div>
 
         <ol ref={list.ref} className={`${styles.timeline} ${list.revealed ? styles.revealed : ''}`}>
@@ -63,6 +63,13 @@ export function Journey() {
 
                 <div className={styles.entry}>
                   <h3 className={styles.title}>{milestone.title}</h3>
+                  {milestone.subtitle && <p className={styles.subtitle}>{milestone.subtitle}</p>}
+                  {milestone.award && (
+                    <p className={styles.award}>
+                      <Medal className={styles.medal} />
+                      {milestone.award}
+                    </p>
+                  )}
                   <p className={styles.summary}>{lead}</p>
                   {rest && (
                     <details className={styles.more}>

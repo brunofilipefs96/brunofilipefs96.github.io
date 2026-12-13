@@ -73,8 +73,32 @@ export interface JourneyMilestone {
   summary: string;
   technologies?: string[];
   current?: boolean;
-  /** Short place name and year shown on the journey map. */
-  map: { place: string; year: string };
+  /** A second line under the title, such as the course name. */
+  subtitle?: string;
+  /** A distinction earned here, shown with a medal. */
+  award?: string;
+}
+
+export type RoadIcon = 'school' | 'forge' | 'tower' | 'banner' | 'treasure';
+
+/** One place on the illustrated road map of the journey. */
+export interface RoadStop {
+  id: string;
+  icon: RoadIcon;
+  title: string;
+  place: string;
+  years: string;
+  /** Short award line shown with a medal under the label. */
+  award?: string;
+  /** Marks the current position on the map. */
+  here?: boolean;
+}
+
+export interface RoadMapData {
+  /** The main road, oldest stop first. */
+  stops: RoadStop[];
+  /** A side path that leaves the main road after the stop with this id. */
+  branch: RoadStop & { from: string };
 }
 
 export interface StackConnection {
