@@ -7,10 +7,10 @@ export function Stack() {
     <section id="stack" className={styles.section} aria-labelledby="stack-title">
       <div className="container">
         <SectionHeader
-          eyebrow="What I work with"
-          title="My stack, through real work"
+          eyebrow="Chapter III"
+          title="The Arsenal"
           headingId="stack-title"
-          description="Grouped by area, with a short note on how and where I use each one."
+          description="The tools I reach for, and where I've used them for real."
         />
 
         <div className={styles.groups}>
@@ -28,7 +28,6 @@ export function Stack() {
               </div>
 
               <div className={styles.detail}>
-                <p className={styles.usage}>{group.usage}</p>
                 {group.connections.length > 0 && (
                   <p className={styles.connections}>
                     <span className={styles.connectionsLabel}>Used in</span>

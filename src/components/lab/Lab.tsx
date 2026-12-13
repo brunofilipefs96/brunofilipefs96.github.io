@@ -14,8 +14,8 @@ export function Lab() {
     <section id="lab" className={styles.section} aria-labelledby="lab-title">
       <div className="container">
         <SectionHeader
-          eyebrow="Side projects"
-          title="Built for fun"
+          eyebrow="Chapter IV"
+          title="Side Quests"
           headingId="lab-title"
           description="Games, prototypes and small experiments I built to try things out and enjoy myself. Less polished than the systems above, on purpose."
         />

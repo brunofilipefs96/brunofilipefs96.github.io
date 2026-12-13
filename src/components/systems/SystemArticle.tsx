@@ -19,18 +19,23 @@ export function SystemArticle({ project, featured = false }: SystemArticleProps)
     >
       <header className={styles.head}>
         {project.image && (
-          <div className={styles.media}>
-            <FadeImage
-              src={project.image}
-              alt={project.imageAlt ?? project.title}
-              loading="lazy"
-            />
-          </div>
+          <figure className={styles.media}>
+            <div className={styles.mediaFrame}>
+              <FadeImage
+                src={project.image}
+                alt={project.imageAlt ?? project.title}
+                loading="lazy"
+              />
+            </div>
+            <figcaption className={styles.plate}>
+              Plate I · {project.title}, {project.year.toLowerCase()}
+            </figcaption>
+          </figure>
         )}
 
         <div className={styles.intro}>
           <p className={styles.meta}>
-            {featured && <span className={styles.flag}>Flagship system</span>}
+            {featured && <span className={styles.flag}>Flagship</span>}
             <span className={styles.status}>{project.status}</span>
             <span className={styles.year}>{project.year}</span>
           </p>

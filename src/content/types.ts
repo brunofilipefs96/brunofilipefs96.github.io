@@ -73,6 +73,8 @@ export interface JourneyMilestone {
   summary: string;
   technologies?: string[];
   current?: boolean;
+  /** Short place name and year shown on the journey map. */
+  map: { place: string; year: string };
 }
 
 export interface StackConnection {

@@ -4,12 +4,11 @@ import { EditionLink } from '../../shared/EditionLink';
 import styles from './TopBar.module.css';
 
 const navItems = [
-  { label: 'Intro', href: '#overview' },
-  { label: 'Systems', href: '#systems' },
-  { label: 'Journey', href: '#journey' },
-  { label: 'Stack', href: '#stack' },
-  { label: 'Side projects', href: '#lab' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'The Systems', href: '#systems' },
+  { label: 'The Road', href: '#journey' },
+  { label: 'The Arsenal', href: '#stack' },
+  { label: 'Side Quests', href: '#lab' },
+  { label: 'Send a Raven', href: '#contact' },
 ];
 
 function useActiveSection(ids: string[]) {
@@ -46,8 +45,7 @@ export function TopBar() {
     <header className={styles.bar}>
       <div className={`container ${styles.inner}`}>
         <a className={styles.logo} href="#overview">
-          <span className={styles.logoMark} aria-hidden="true" />
-          {site.name}
+          Bruno <span className={styles.logoDot} aria-hidden="true">·</span> Silva
         </a>
         <nav className={styles.nav} aria-label="Primary">
           <ul className={styles.navList}>
@@ -71,9 +69,9 @@ export function TopBar() {
           <EditionLink
             href="/lab/"
             className={styles.alt}
-            ariaLabel="Open the alternative edition of this site"
+            ariaLabel="Open the alternative, futuristic edition of this site"
           >
-            alt edition
+            To the future ↗
           </EditionLink>
           <a
             className={styles.cta}

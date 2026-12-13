@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { site } from '../../content/site';
-import { CornerTicks } from '../ui/Deco';
 import styles from './ContactPanel.module.css';
 
 export function ContactPanel() {
@@ -23,13 +22,12 @@ export function ContactPanel() {
     <section id="contact" className={styles.section} aria-labelledby="contact-title">
       <div className="container">
         <div className={styles.panel}>
-          <CornerTicks />
-          <p className="eyebrow">Contact</p>
+          <p className="eyebrow">Epilogue</p>
           <h2 id="contact-title" className={styles.title}>
-            Get in touch
+            Send a Raven
           </h2>
           <p className={styles.intro}>
-            Email is the easiest way to reach me. I&apos;m also on LinkedIn and GitHub.
+            An email reaches me faster than any raven. I&apos;m also on LinkedIn and GitHub.
           </p>
 
           <address className={styles.methods}>

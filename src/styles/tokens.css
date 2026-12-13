@@ -1,39 +1,39 @@
 :root {
-  /* Light "blueprint" palette — cool paper, ink, deep petrol accent, one electric cyan pop */
-  --bg-0: #e8ebea;
-  --bg-1: #f1f4f3;
-  --bg-2: #ffffff;
-  --text-0: #14181b;
-  --text-1: #586169;
-  --line: #dde3e2;
-  --line-strong: #c6cdcc;
+  --bg-0: #e9d7aa;
+  --bg-1: #f2e4bf;
+  --bg-2: #f6ecd2;
+  --text-0: #2b1d10;
+  --text-1: #5c4630;
+  --line: rgba(138, 106, 63, 0.35);
+  --line-strong: #8a6a3f;
 
-  --accent: #0e5563;
-  --accent-strong: #0a434f;
-  --accent-soft: #dfecec;
+  --accent: #8e2a1c;
+  --accent-strong: #6e1f14;
+  --accent-soft: rgba(142, 42, 28, 0.12);
 
-  /* Sparing Y2K/acid pop — ties to the TOP cyan; never used for body text */
-  --accent-pop: #17b9d6;
-  --accent-gradient: linear-gradient(90deg, var(--accent) 0%, var(--accent-pop) 100%);
-  /* Fine halftone dot screen, reused as the site's signature texture */
-  --halftone: radial-gradient(circle, currentColor 0.9px, transparent 1.3px);
+  --gold: #a8782c;
+  --sepia: #8a6a3f;
+  --accent-pop: var(--gold);
+  --accent-gradient: linear-gradient(90deg, var(--accent) 0%, var(--gold) 100%);
 
-  --info: #2f5fb0;
-  --info-soft: #e1e8f4;
-  --warning: #9a6a16;
+  --info: #3d5a6b;
+  --info-soft: rgba(61, 90, 107, 0.12);
+  --warning: #8a5a12;
 
-  --text-on-accent: #f6fbfb;
+  --text-on-accent: #f6ead0;
   --focus-ring: var(--accent);
-  --overlay: rgba(16, 24, 27, 0.5);
+  --overlay: rgba(43, 29, 16, 0.45);
 
-  --font-display: 'Newsreader', Georgia, 'Times New Roman', serif;
-  --font-body: 'Hanken Grotesk', 'Segoe UI', system-ui, sans-serif;
-  --font-mono: 'IBM Plex Mono', 'SFMono-Regular', ui-monospace, monospace;
+  --font-display: 'Cinzel', 'Trajan Pro', Georgia, serif;
+  --font-deco: 'Cinzel Decorative', 'Cinzel', Georgia, serif;
+  --font-body: 'EB Garamond', Garamond, Georgia, serif;
+  --font-fell: 'IM Fell English', 'EB Garamond', Georgia, serif;
+  --font-mono: 'IM Fell English SC', 'EB Garamond', Georgia, serif;
 
-  --fs-100: 0.75rem;
+--fs-100: 0.75rem;
   --fs-200: 0.875rem;
-  --fs-300: 1rem;
-  --fs-400: 1.125rem;
+  --fs-300: 1.0625rem;
+  --fs-400: 1.25rem;
   --fs-500: 1.5rem;
   --fs-600: clamp(1.9rem, 3vw, 2.5rem);
   --fs-700: clamp(2.5rem, 5vw, 3.5rem);
@@ -68,14 +68,14 @@
   --gutter: clamp(var(--space-4), 5vw, var(--space-8));
   --section-gap: clamp(var(--space-8), 12vw, var(--space-10));
 
-  --radius-sm: 3px;
-  --radius-md: 5px;
-  --radius-lg: 8px;
+  --radius-sm: 1px;
+  --radius-md: 2px;
+  --radius-lg: 3px;
   --radius-pill: 999px;
 
   --border-thin: 1px solid var(--line);
-  --shadow-1: 0 1px 2px rgba(15, 35, 42, 0.08);
-  --shadow-2: 0 24px 48px -30px rgba(12, 42, 50, 0.3);
+  --shadow-1: 0 1px 2px rgba(58, 38, 18, 0.12);
+  --shadow-2: 0 22px 40px -24px rgba(58, 38, 18, 0.55);
 
   --z-base: 0;
   --z-header: 100;

@@ -7,13 +7,13 @@ export function About() {
     <section id="about" className={styles.section} aria-labelledby="about-title">
       <div className="container">
         <SectionHeader
-          eyebrow="About"
-          title="A bit about me"
+          eyebrow="Chapter V"
+          title="About the Author"
           headingId="about-title"
         />
 
         <div className={styles.body}>
-          {about.paragraphs.map((paragraph, index) => (
+          {about.paragraphs.slice(1).map((paragraph, index) => (
             <p
               key={paragraph.slice(0, 32)}
               className={index === 0 ? styles.lead : styles.paragraph}

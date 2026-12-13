@@ -1,6 +1,6 @@
 .footer {
-  border-top: var(--border-thin);
-  padding-block: var(--space-6);
+  border-top: 1px solid var(--line-strong);
+  padding-block: var(--space-6) var(--space-7);
 }
 
 .inner {
@@ -12,14 +12,16 @@
 }
 
 .note {
-  font-size: var(--fs-200);
+  font-family: var(--font-fell);
+  font-style: italic;
+  font-size: var(--fs-300);
   color: var(--text-1);
 }
 
 .alt {
-  font-size: 0.72rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-family: var(--font-fell);
+  font-style: italic;
+  font-size: var(--fs-300);
   color: var(--text-1);
   white-space: nowrap;
   transition: color var(--dur-fast) var(--ease);

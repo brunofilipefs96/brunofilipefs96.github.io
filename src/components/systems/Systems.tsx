@@ -8,8 +8,8 @@ export function Systems() {
     <section id="systems" className={styles.section} aria-labelledby="systems-title">
       <div className="container">
         <SectionHeader
-          eyebrow="Systems I've built"
-          title="Projects, documented as systems"
+          eyebrow="Chapter I"
+          title="The Systems I've Built"
           headingId="systems-title"
           description="The work I care about most: what each system is, how it's put together, and what I learned building it."
         />
