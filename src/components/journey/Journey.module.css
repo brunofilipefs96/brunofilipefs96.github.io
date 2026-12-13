@@ -59,6 +59,34 @@
   font-size: var(--fs-500);
 }
 
+.subtitle {
+  margin-top: var(--space-1);
+  font-family: var(--font-fell);
+  font-style: italic;
+  font-size: var(--fs-300);
+  color: var(--text-1);
+}
+
+.award {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+  padding: 2px var(--space-3) 2px var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-200);
+  letter-spacing: 0.04em;
+  color: #6b4a18;
+  border: 1px solid rgba(168, 120, 44, 0.55);
+  background: rgba(242, 220, 155, 0.35);
+}
+
+.medal {
+  width: 16px;
+  height: 22px;
+  flex: none;
+}
+
 .summary {
   font-size: var(--fs-300);
   line-height: 1.6;

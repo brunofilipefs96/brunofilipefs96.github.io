@@ -110,14 +110,268 @@
   color: var(--accent);
 }
 
+/* ---------- Small-screen menu: a scroll that unrolls under the bar ---------- */
+
+.menuButton {
+  display: inline-grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex: none;
+  color: var(--text-0);
+  background: rgba(246, 236, 210, 0.6);
+  border: 1px solid var(--text-0);
+  outline: 1px solid rgba(138, 106, 63, 0.45);
+  outline-offset: -5px;
+  cursor: pointer;
+  transition:
+    color var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease);
+}
+
+.menuButton:hover,
+.menuButtonOpen {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.menuLines {
+  position: relative;
+  display: block;
+  width: 18px;
+  height: 12px;
+}
+
+.menuLines span {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 1.6px;
+  background: currentColor;
+  transition:
+    transform 0.3s var(--ease),
+    opacity 0.2s var(--ease),
+    width 0.3s var(--ease);
+}
+
+.menuLines span:nth-child(1) {
+  top: 0;
+}
+
+.menuLines span:nth-child(2) {
+  top: 5px;
+  left: 3px;
+  width: 12px;
+}
+
+.menuLines span:nth-child(3) {
+  top: 10px;
+}
+
+.menuButtonOpen .menuLines span:nth-child(1) {
+  transform: translateY(5px) rotate(45deg);
+}
+
+.menuButtonOpen .menuLines span:nth-child(2) {
+  opacity: 0;
+}
+
+.menuButtonOpen .menuLines span:nth-child(3) {
+  transform: translateY(-5px) rotate(-45deg);
+}
+
+.menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: var(--gutter, 16px);
+  width: min(360px, calc(100vw - 2 * var(--gutter, 16px)));
+  visibility: hidden;
+  pointer-events: none;
+  transition: visibility 0s linear 0.45s;
+}
+
+.menuOpen {
+  visibility: visible;
+  pointer-events: auto;
+  transition-delay: 0s;
+}
+
+.menuScroll {
+  position: relative;
+  padding: var(--space-6) var(--space-6) var(--space-5);
+  background: radial-gradient(ellipse at 50% 30%, #f6ecd2, #ead6a6 100%);
+  border: 3px double var(--line-strong);
+  box-shadow:
+    inset 0 0 36px rgba(122, 84, 38, 0.25),
+    0 18px 40px -18px rgba(43, 29, 16, 0.6);
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 0.45s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+.menuOpen .menuScroll {
+  clip-path: inset(0 0 0 0);
+}
+
+/* The wooden rods at either end of the scroll. */
+.menuScroll::before,
+.menuScroll::after {
+  content: '';
+  position: absolute;
+  left: -10px;
+  right: -10px;
+  height: 7px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #8a6a3f, #5c4630);
+  box-shadow: 0 1px 2px rgba(43, 29, 16, 0.4);
+}
+
+.menuScroll::before {
+  top: -5px;
+}
+
+.menuScroll::after {
+  bottom: -5px;
+}
+
+.menuHeading {
+  margin-bottom: var(--space-3);
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.22em;
+  color: var(--accent);
+}
+
+.menuHeading::before,
+.menuHeading::after {
+  content: '❧';
+  margin: 0 0.6em;
+  color: var(--gold);
+}
+
+.menuHeading::after {
+  display: inline-block;
+  transform: scaleX(-1);
+}
+
+.menuList {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  list-style: none;
+}
+
+.menuList li {
+  border-bottom: 1px dashed rgba(138, 106, 63, 0.45);
+  opacity: 0;
+  transform: translateY(-6px);
+  transition:
+    opacity 0.3s var(--ease),
+    transform 0.3s var(--ease);
+}
+
+.menuOpen .menuList li {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(0.12s + var(--i, 0) * 0.05s);
+}
+
+.menuLink {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-1);
+  color: var(--text-0);
+  transition: color var(--dur-fast) var(--ease);
+}
+
+.menuLink:hover,
+.menuLinkActive {
+  color: var(--accent);
+}
+
+.menuChapter {
+  font-family: var(--font-fell);
+  font-style: italic;
+  font-size: 0.92rem;
+  color: var(--text-1);
+}
+
+.menuLabel {
+  font-family: var(--font-display);
+  font-weight: var(--fw-semibold);
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+}
+
+.menuLinkActive .menuLabel::before {
+  content: '❧ ';
+  color: var(--gold);
+}
+
+.menuFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+
+.menuMail {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: var(--space-2) var(--space-4);
+  color: #f6ecd2;
+  background: var(--accent);
+  border: 1px solid var(--accent-strong);
+  outline: 1px solid rgba(246, 236, 210, 0.5);
+  outline-offset: -4px;
+}
+
+.menuFuture {
+  font-family: var(--font-fell);
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--text-1);
+}
+
+.menuFuture:hover {
+  color: var(--accent);
+}
+
 @media (min-width: 1120px) {
   .nav {
     display: block;
   }
+
+  .menuButton,
+  .menu {
+    display: none;
+  }
 }
 
 @media (max-width: 560px) {
-  .cta {
+  .cta,
+  .alt {
     display: none;
+  }
+}
+
+/* The menu only repeats Get in touch and To the future when the bar has no room for them. */
+@media (min-width: 561px) {
+  .menuFoot {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menuScroll,
+  .menuList li,
+  .menuLines span {
+    transition: none;
   }
 }

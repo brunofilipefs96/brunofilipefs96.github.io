@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { site } from '../content/site';
 import { about } from '../content/about';
 import { journey } from '../content/journey';
@@ -8,6 +8,110 @@ import { EditionLink } from '../shared/EditionLink';
 
 /* Transmission: the futuristic cut of the portfolio. Same content as the
    standard "chronicle" edition, received from the other end of time. */
+
+const SECTIONS = [
+  { href: '#systems', index: '01', label: 'Systems' },
+  { href: '#journey', index: '02', label: 'Timeline' },
+  { href: '#stack', index: '03', label: 'Stack' },
+  { href: '#lab', index: '04', label: 'Fun' },
+  { href: '#contact', index: '05', label: 'Contact' },
+];
+
+/** Sticky status bar. On small screens the sections open as a HUD panel. */
+function StatusBar() {
+  const [open, setOpen] = useState(false);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const frame = requestAnimationFrame(() => panelRef.current?.querySelector<HTMLElement>('a')?.focus());
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setOpen(false);
+        buttonRef.current?.focus();
+      }
+    };
+    const onPointer = (event: PointerEvent) => {
+      const target = event.target as Node;
+      if (!panelRef.current?.contains(target) && !buttonRef.current?.contains(target)) setOpen(false);
+    };
+    const onResize = () => {
+      if (window.matchMedia('(min-width: 980px)').matches) setOpen(false);
+    };
+    document.addEventListener('keydown', onKey);
+    document.addEventListener('pointerdown', onPointer);
+    window.addEventListener('resize', onResize);
+    return () => {
+      cancelAnimationFrame(frame);
+      document.removeEventListener('keydown', onKey);
+      document.removeEventListener('pointerdown', onPointer);
+      window.removeEventListener('resize', onResize);
+    };
+  }, [open]);
+
+  return (
+    <header className="statusbar">
+      <span className="sb-live">
+        <i className="dot" /> Signal live · Transmission
+      </span>
+      <nav className="sb-nav" aria-label="Sections">
+        {SECTIONS.map((section) => (
+          <a key={section.href} href={section.href}>
+            <b>/{section.index}</b> {section.label}
+          </a>
+        ))}
+      </nav>
+      <div className="sb-right">
+        <EditionLink
+          className="sb-exit"
+          href="/"
+          ariaLabel="Return to the standard, medieval edition of this site"
+        >
+          ↶ Return to the chronicle
+        </EditionLink>
+        <button
+          ref={buttonRef}
+          type="button"
+          className={`sb-menu ${open ? 'is-open' : ''}`}
+          aria-expanded={open}
+          aria-controls="hud-menu"
+          aria-label={open ? 'Close the sections menu' : 'Open the sections menu'}
+          onClick={() => setOpen((value) => !value)}
+        >
+          <span className="sb-menu-icon" aria-hidden="true">
+            <i />
+            <i />
+          </span>
+          <span className="sb-menu-text" aria-hidden="true">
+            {open ? 'Close' : 'Menu'}
+          </span>
+        </button>
+      </div>
+
+      <div id="hud-menu" ref={panelRef} className={`hud-menu ${open ? 'is-open' : ''}`}>
+        <nav className="hud-menu-panel" aria-label="Sections">
+          <p className="hud-menu-head">
+            <span>◇ Navigation</span>
+            <span>{SECTIONS.length} channels</span>
+          </p>
+          <ol>
+            {SECTIONS.map((section, i) => (
+              <li key={section.href} style={{ '--i': i } as CSSProperties}>
+                <a href={section.href} onClick={() => setOpen(false)}>
+                  <b>/{section.index}</b>
+                  <span>{section.label}</span>
+                  <em aria-hidden="true">→</em>
+                </a>
+              </li>
+            ))}
+          </ol>
+          <p className="hud-menu-foot">Porto node · signal stable</p>
+        </nav>
+      </div>
+    </header>
+  );
+}
 
 /** Reveal-on-scroll via IntersectionObserver (fires once). */
 function useInView<T extends HTMLElement>() {
@@ -126,25 +230,7 @@ export function App() {
       <div className="aura" aria-hidden="true" />
       <div className="gridlines" aria-hidden="true" />
 
-      <header className="statusbar">
-        <span className="sb-live">
-          <i className="dot" /> Signal live · Transmission
-        </span>
-        <nav className="sb-nav" aria-label="Sections">
-          <a href="#systems"><b>/01</b> Systems</a>
-          <a href="#journey"><b>/02</b> Timeline</a>
-          <a href="#stack"><b>/03</b> Stack</a>
-          <a href="#lab"><b>/04</b> Fun</a>
-          <a href="#contact"><b>/05</b> Contact</a>
-        </nav>
-        <EditionLink
-          className="sb-exit"
-          href="/"
-          ariaLabel="Return to the standard, medieval edition of this site"
-        >
-          ↶ Return to the chronicle
-        </EditionLink>
-      </header>
+      <StatusBar />
 
       <main>
         <HeroScene />

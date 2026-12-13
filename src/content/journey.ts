@@ -1,9 +1,8 @@
-import type { JourneyMilestone } from './types';
+import type { JourneyMilestone, RoadMapData } from './types';
 
 export const journey: JourneyMilestone[] = [
   {
     id: 'logicalis',
-    map: { place: 'Logicalis', year: '2025' },
     period: 'Since Jan 2025',
     title: 'Software Engineer · Logicalis Portugal',
     kind: 'work',
@@ -14,7 +13,6 @@ export const journey: JourneyMilestone[] = [
   },
   {
     id: 'top-performance',
-    map: { place: 'Top Performance', year: '2024' },
     period: 'Since 2024',
     title: 'Top Performance & Rehab',
     kind: 'project',
@@ -25,7 +23,6 @@ export const journey: JourneyMilestone[] = [
   },
   {
     id: 'internship',
-    map: { place: 'First Internship', year: '2024' },
     period: 'Sep–Nov 2024',
     title: 'Software Engineer Internship · Logicalis Portugal',
     kind: 'work',
@@ -35,9 +32,10 @@ export const journey: JourneyMilestone[] = [
   },
   {
     id: 'atec',
-    map: { place: 'ATEC', year: '2023' },
     period: '2023–2024',
     title: 'ATEC · Academia de Formação',
+    subtitle: 'Specialist in Information Systems Technologies and Programming (Level 5)',
+    award: 'Awarded "Best Student" (Diploma of Distinction and Merit)',
     kind: 'education',
     summary:
       'Where I committed to software properly. A Level 5 specialist course in Information Systems Technologies and Programming, which I finished as Best Student with a Diploma of Distinction and Merit. It covered the fundamentals of software development: object-oriented programming, databases, web development and working in agile teams, mostly with PHP and Laravel, and C# and .NET.',
@@ -45,7 +43,6 @@ export const journey: JourneyMilestone[] = [
   },
   {
     id: 'learning-by-building',
-    map: { place: 'Learning by Building', year: '2021' },
     period: '2021–2024',
     title: 'Learning by building',
     kind: 'project',
@@ -55,12 +52,56 @@ export const journey: JourneyMilestone[] = [
   },
   {
     id: 'gondomar',
-    map: { place: 'Gondomar', year: '2012' },
     period: '2012–2015',
     title: 'Escola Secundária de Gondomar',
+    subtitle: 'Technical Course (Level 4) · Management and Programming of Computer Systems',
     kind: 'education',
     summary:
       'My first proper contact with programming, on a Level 4 technical course in Management and Programming of Computer Systems. This is where building software for a living first felt like a real option.',
     technologies: ['Programming fundamentals'],
   },
 ];
+
+/** The illustrated road map above the list: the main road and one side path. */
+export const roadMap: RoadMapData = {
+  stops: [
+    {
+      id: 'gondomar',
+      icon: 'school',
+      title: 'Technical Course (Level 4)',
+      place: 'Escola Secundária de Gondomar',
+      years: '2012–2015',
+    },
+    {
+      id: 'learning-by-building',
+      icon: 'forge',
+      title: 'Learning by Building',
+      place: 'Games and small programs',
+      years: '2021–2024',
+    },
+    {
+      id: 'atec',
+      icon: 'tower',
+      title: 'Specialist in Information Systems Technologies and Programming (Level 5)',
+      place: 'ATEC',
+      years: '2023–2024',
+      award: 'Best Student',
+    },
+    {
+      id: 'logicalis',
+      icon: 'treasure',
+      title: 'Logicalis Portugal',
+      place: 'Software Engineer',
+      years: 'Since Jan 2025',
+      here: true,
+    },
+  ],
+  branch: {
+    id: 'top-performance',
+    from: 'atec',
+    icon: 'banner',
+    title: 'Top Performance & Rehab',
+    place: 'Built it, and I still maintain it',
+    years: 'Since 2024',
+  },
+};

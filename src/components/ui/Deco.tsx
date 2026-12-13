@@ -56,6 +56,22 @@ export function Crest({ className = '' }: { className?: string }) {
   );
 }
 
+/** A small gilded medal on a red ribbon, for distinctions. */
+export function Medal({ className = '' }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 20 28" aria-hidden="true" focusable="false">
+      <path d="M4 0 H9 L11.5 10 H6.5 Z" fill="#8e2a1c" />
+      <path d="M16 0 H11 L8.5 10 H13.5 Z" fill="#6e1f14" />
+      <circle cx="10" cy="18.5" r="8.2" fill="#c99a3c" stroke="#7a5520" strokeWidth="1.2" />
+      <circle cx="10" cy="18.5" r="5.6" fill="none" stroke="#f2dc9b" strokeWidth="0.8" />
+      <path
+        d="M10 14.6 L11.1 17.4 L14 17.5 L11.7 19.3 L12.5 22.1 L10 20.5 L7.5 22.1 L8.3 19.3 L6 17.5 L8.9 17.4 Z"
+        fill="#7a5520"
+      />
+    </svg>
+  );
+}
+
 /** A thin flourish: two rules meeting in an interlaced knot. */
 export function Flourish({ className = '' }: { className?: string }) {
   return (
