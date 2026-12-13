@@ -11,6 +11,51 @@ export function SectionDivider() {
   );
 }
 
+/** The personal crest: a heater shield bearing the BS monogram, same as the favicon. */
+export function Crest({ className = '' }: { className?: string }) {
+  return (
+    <svg
+      className={`${styles.crest} ${className}`}
+      viewBox="0 0 32 32"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <defs>
+        <linearGradient id="crest-field" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#a3331f" />
+          <stop offset="1" stopColor="#6e1f14" />
+        </linearGradient>
+      </defs>
+      <path
+        d="M4.5 2 H27.5 V14.5 C27.5 23.5 21.8 28 16 30.5 C10.2 28 4.5 23.5 4.5 14.5 Z"
+        fill="url(#crest-field)"
+        stroke="#4a160e"
+        strokeWidth="1"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M7 4.5 H25 V14.5 C25 21.8 20.4 25.6 16 27.6 C11.6 25.6 7 21.8 7 14.5 Z"
+        fill="none"
+        stroke="#d9b56a"
+        strokeWidth="1.1"
+        strokeLinejoin="round"
+      />
+      <text
+        x="16"
+        y="19.4"
+        textAnchor="middle"
+        fontFamily="Cinzel, Georgia, 'Times New Roman', serif"
+        fontWeight="700"
+        fontSize="11"
+        letterSpacing="-0.3"
+        fill="#f2e4bf"
+      >
+        BS
+      </text>
+    </svg>
+  );
+}
+
 /** A thin flourish: two rules meeting in an interlaced knot. */
 export function Flourish({ className = '' }: { className?: string }) {
   return (

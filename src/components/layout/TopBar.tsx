@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { site } from '../../content/site';
 import { EditionLink } from '../../shared/EditionLink';
+import { Crest } from '../ui/Deco';
 import styles from './TopBar.module.css';
 
 const navItems = [
@@ -45,6 +46,7 @@ export function TopBar() {
     <header className={styles.bar}>
       <div className={`container ${styles.inner}`}>
         <a className={styles.logo} href="#overview">
+          <Crest />
           Bruno <span className={styles.logoDot} aria-hidden="true">·</span> Silva
         </a>
         <nav className={styles.nav} aria-label="Primary">

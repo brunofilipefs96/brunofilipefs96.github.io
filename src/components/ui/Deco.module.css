@@ -21,6 +21,14 @@
   white-space: nowrap;
 }
 
+.crest {
+  display: block;
+  flex: none;
+  width: 2.5em;
+  height: 2.5em;
+  filter: drop-shadow(0 1px 1px rgba(74, 22, 14, 0.35));
+}
+
 .flourish {
   display: block;
   width: min(340px, 100%);
