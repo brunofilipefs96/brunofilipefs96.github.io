@@ -45,13 +45,8 @@ body::before {
 }
 
 body::after {
-  /* Soft, round darkening toward the edges: no frame lines, no box. */
-  background: radial-gradient(
-    ellipse 120% 100% at 50% 45%,
-    transparent 55%,
-    rgba(122, 84, 38, 0.22) 85%,
-    rgba(110, 74, 32, 0.34) 100%
-  );
+  /* Darkened, aged edges running to the screen border: no frame lines. */
+  box-shadow: inset 0 0 160px 24px rgba(122, 84, 38, 0.5);
   z-index: 200;
 }
 
