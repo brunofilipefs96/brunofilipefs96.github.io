@@ -8,7 +8,7 @@ export const journey: JourneyMilestone[] = [
     title: 'Software Engineer · Logicalis Portugal',
     kind: 'work',
     summary:
-      "Where I am now. I work on Contact Center 360, a platform for enterprise clients, and build the customer-facing web applications and integrations around it, mostly in Java, Spring Boot and Angular. A lot of the work is connecting systems through communication workflows and building what individual clients need. I also look after deployment and automation: the pipelines, containers and Azure services that get releases out reliably. It's my first time responsible for things running in production for real clients, which has changed how carefully I think about reliability.",
+      "Where I am now. I work on both internal and client-facing projects, across the back end and the front end, mostly in Java, Spring Boot, Angular and TypeScript. Beyond writing code, I take part in technical discussions, solution design and effort estimation, join meetings with clients and work with different stakeholders to turn what they need into something that actually works. I have a lot of autonomy and responsibility here, including systems running in production for real clients, which has changed how carefully I think about reliability. I also look after deployment and automation with Docker, Kubernetes and Azure DevOps, and I've been bringing AI into my everyday workflow to solve problems in new ways and work more efficiently.",
     technologies: ['Java', 'Spring Boot', 'Angular', 'TypeScript', 'Docker', 'Kubernetes', 'Azure', 'Azure DevOps', 'Jenkins'],
     current: true,
   },

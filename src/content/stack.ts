@@ -6,7 +6,7 @@ export const stackGroups: StackGroup[] = [
     name: 'Backend',
     items: ['Java', 'Spring Boot', 'PHP', 'Laravel'],
     usage:
-      'Where I spend most of my time. At Logicalis Portugal I build and maintain backend services in Java and Spring Boot: REST APIs and integrations for a Contact Center platform. During my internship I helped migrate an application from C# / .NET to Java / Spring Boot. For Top Performance & Rehab I built the whole back end in PHP with Laravel.',
+      'Where I spend most of my time. At Logicalis Portugal I build and maintain backend services in Java and Spring Boot: REST APIs and integrations for internal and client projects. During my internship I helped migrate an application from C# / .NET to Java / Spring Boot. For Top Performance & Rehab I built the whole back end in PHP with Laravel.',
     connections: [
       { label: 'Top Performance & Rehab', href: '#top-performance-gym' },
       { label: 'Logicalis Portugal', href: '#journey' },
@@ -17,7 +17,7 @@ export const stackGroups: StackGroup[] = [
     name: 'Frontend',
     items: ['Angular', 'TypeScript', 'JavaScript'],
     usage:
-      "At Logicalis Portugal I build the platform's frontend in Angular and TypeScript. On Top Performance & Rehab I wrote the dynamic parts of the frontend in JavaScript, and I took the full Angular course to get better at it.",
+      "At Logicalis Portugal I build frontends in Angular and TypeScript for internal and client projects. On Top Performance & Rehab I wrote the dynamic parts of the frontend in JavaScript, and I took the full Angular course to get better at it.",
     connections: [
       { label: 'Top Performance & Rehab', href: '#top-performance-gym' },
       { label: 'Logicalis Portugal', href: '#journey' },
